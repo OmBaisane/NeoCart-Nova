@@ -2,9 +2,11 @@
 
 A full-stack e-commerce platform built with Next.js, TypeScript, Express, MongoDB, and secure cookie-based authentication. NeoCart Nova is designed as a practical portfolio project demonstrating real-world storefront, administration, product, cart, checkout, and order-management workflows.
 
-**Live application:** https://neo-cart-nova.vercel.app  
-**Backend API:** https://neocart-nova-backend.onrender.com  
-**Repository:** https://github.com/OmBaisane/NeoCart-Nova
+**Live Application:** https://neo-cart-nova.vercel.app/
+
+**Backend API:** https://neocart-nova-backend.onrender.com
+
+**GitHub Repository:** https://github.com/OmBaisane/NeoCart-Nova
 
 ---
 
@@ -26,7 +28,7 @@ The older PHP/MySQL NeoCart project was used only as a reference. This applicati
 
 ## Features
 
-### Customer storefront
+### Customer Storefront
 
 - Responsive storefront and home page
 - Featured products and categories
@@ -35,7 +37,7 @@ The older PHP/MySQL NeoCart project was used only as a reference. This applicati
 - Search, filtering, sorting, and pagination
 - Product ratings and reviews
 
-### Authentication and account
+### Authentication and Account
 
 - User registration and login
 - Logout and protected routes
@@ -44,14 +46,14 @@ The older PHP/MySQL NeoCart project was used only as a reference. This applicati
 - Password management
 - Role-based admin authorization
 
-### Shopping cart
+### Shopping Cart
 
 - Add, update, and remove cart items
 - Persistent user cart
 - Server-side cart validation
 - Stock and current-price validation
 
-### Checkout and orders
+### Checkout and Orders
 
 - Cash on Delivery checkout
 - Server-side price and total calculation
@@ -71,7 +73,7 @@ The older PHP/MySQL NeoCart project was used only as a reference. This applicati
 - Review editing and deletion
 - Product rating and review-count recalculation
 
-### Admin portal
+### Admin Portal
 
 - Admin-only dashboard
 - Product creation and editing
@@ -172,14 +174,37 @@ The actual repository structure is the source of truth if implementation folders
 - MongoDB connection string
 - Environment variables configured separately for frontend and backend
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/OmBaisane/NeoCart-Nova.git
 cd NeoCart-Nova
 ```
 
-### 2. Install frontend dependencies
+### 2. Configure and Start the Backend
+
+Open a terminal in the repository root:
+
+```bash
+cd backend
+npm install
+```
+
+Configure the backend environment variables using the project's environment example and actual validation requirements.
+
+Do not commit `.env` files or expose credentials.
+
+Start the backend development server:
+
+```bash
+npm run dev
+```
+
+Keep this terminal running.
+
+### 3. Configure and Start the Frontend
+
+Open a second terminal from the repository root:
 
 ```bash
 cd frontend
@@ -194,24 +219,11 @@ Start the frontend development server:
 npm run dev
 ```
 
-### 3. Install backend dependencies
+Open http://localhost:3000 in your browser.
 
-Open another terminal:
+**Note:** Run the frontend and backend in separate terminals. Use the actual environment variable names and required values from the current frontend and backend environment validation files.
 
-```bash
-cd backend
-npm install
-```
-
-Configure the backend environment variables using the project's environment example and actual validation requirements. Do not commit `.env` files or expose credentials.
-
-Start the backend development server:
-
-```bash
-npm run dev
-```
-
-The exact environment variable names and required values should be taken from the current frontend and backend environment validation files. Never use production credentials in local development or automated tests.
+Never use production credentials in local development or automated tests.
 
 ## Testing and Quality Checks
 
@@ -226,7 +238,7 @@ npm run build
 npm audit
 ```
 
-**Latest verified results:**
+**Latest recorded verification results:**
 
 - 16 test files passed
 - 205 tests passed
@@ -245,7 +257,7 @@ npm audit
 npm audit --omit=dev
 ```
 
-**Latest verified results:**
+**Latest recorded verification results:**
 
 - ESLint passed
 - Next.js production build passed
@@ -256,7 +268,7 @@ npm audit --omit=dev
 
 A forced breaking downgrade was intentionally avoided. The development-tooling findings are documented rather than hidden; the production dependency audit is clean.
 
-### Testing limitations
+### Testing Limitations
 
 Passing automated tests, lint, builds, and dependency audits do not by themselves establish that every deployed customer/admin workflow or real MongoDB transaction has been verified end to end.
 
@@ -272,7 +284,7 @@ Production environment variables must be configured in the relevant hosting dash
 
 ## Current Release Status — V1.1
 
-### Local verification
+### Local Verification
 
 - Backend automated tests, type-check, and build passed.
 - Backend dependency audit reports zero vulnerabilities.
@@ -280,7 +292,7 @@ Production environment variables must be configured in the relevant hosting dash
 - Frontend production dependency audit reports zero vulnerabilities.
 - Frontend full audit reports 15 moderate development-tooling findings.
 
-### Live verification
+### Live Verification
 
 The following live workflows have been confirmed:
 
