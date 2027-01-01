@@ -3,9 +3,6 @@
   "version": "1.0.0",
   "main": "dist/server.js",
   "overrides": {
-    "rimraf": {
-      "glob": "^14.0.3"
-    },
     "glob": {
       "minimatch": "^11.0.4"
     }
