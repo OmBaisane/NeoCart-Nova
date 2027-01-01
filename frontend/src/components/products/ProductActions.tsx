@@ -1,14 +1,14 @@
 import {
-  AlertCircle,
-  CheckCircle,
-  Loader2,
-  Minus,
-  Plus,
-  Scale,
-  ShieldCheck,
-  ShoppingCart,
-  Truck,
-} from "lucide-react";
+  CheckCircleIcon,
+  CircleNotchIcon,
+  MinusIcon,
+  PlusIcon,
+  ScalesIcon,
+  ShieldCheckIcon,
+  ShoppingCartIcon,
+  TruckIcon,
+  WarningCircleIcon,
+} from "@phosphor-icons/react/ssr";
 
 interface ProductActionsProps {
   quantity: number;
@@ -57,7 +57,7 @@ export default function ProductActions({
             aria-label="Decrease quantity"
             className="p-3 hover:bg-muted disabled:opacity-40"
           >
-            <Minus className="h-4 w-4" />
+            <MinusIcon className="h-4 w-4" />
           </button>
 
           <span className="min-w-12 text-center font-semibold">{quantity}</span>
@@ -69,7 +69,7 @@ export default function ProductActions({
             aria-label="Increase quantity"
             className="p-3 hover:bg-muted disabled:opacity-40"
           >
-            <Plus className="h-4 w-4" />
+            <PlusIcon className="h-4 w-4" />
           </button>
         </div>
       </div>
@@ -82,9 +82,9 @@ export default function ProductActions({
           className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 font-semibold text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isAddingToCart ? (
-            <Loader2 className="h-5 w-5 animate-spin" />
+            <CircleNotchIcon className="h-5 w-5 animate-spin" />
           ) : (
-            <ShoppingCart className="h-5 w-5" />
+            <ShoppingCartIcon className="h-5 w-5" />
           )}
           {isOutOfStock
             ? "Out of Stock"
@@ -111,7 +111,7 @@ export default function ProductActions({
               : undefined
           }
         >
-          <Scale className="h-5 w-5" />
+          <ScalesIcon className="h-5 w-5" />
           {isComparing
             ? "Added to Compare"
             : compareLimitReached
@@ -122,14 +122,14 @@ export default function ProductActions({
 
       {cartSuccess && (
         <p className="mt-3 flex items-center gap-2 text-sm text-green-600">
-          <CheckCircle className="h-4 w-4" />
+          <CheckCircleIcon className="h-4 w-4" />
           Product added to cart successfully.
         </p>
       )}
 
       {cartError && (
         <p className="mt-3 flex items-center gap-2 text-sm text-destructive">
-          <AlertCircle className="h-4 w-4" />
+          <WarningCircleIcon className="h-4 w-4" />
           {cartError}
         </p>
       )}
@@ -146,14 +146,14 @@ export default function ProductActions({
 
       {wishlistError && (
         <p className="mt-3 flex items-center gap-2 text-sm text-destructive">
-          <AlertCircle className="h-4 w-4" />
+          <WarningCircleIcon className="h-4 w-4" />
           Unable to update wishlist. Please try again.
         </p>
       )}
 
       <div className="mt-8 grid grid-cols-1 gap-4 border-t border-border pt-6 sm:grid-cols-2">
         <div className="flex items-start gap-3">
-          <Truck className="mt-0.5 h-5 w-5 text-primary" />
+          <TruckIcon className="mt-0.5 h-5 w-5 text-primary" />
           <div>
             <p className="text-sm font-semibold">Fast Delivery</p>
             <p className="text-xs text-muted-foreground">
@@ -163,7 +163,7 @@ export default function ProductActions({
         </div>
 
         <div className="flex items-start gap-3">
-          <ShieldCheck className="mt-0.5 h-5 w-5 text-primary" />
+          <ShieldCheckIcon className="mt-0.5 h-5 w-5 text-primary" />
           <div>
             <p className="text-sm font-semibold">Secure Shopping</p>
             <p className="text-xs text-muted-foreground">

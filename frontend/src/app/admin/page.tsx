@@ -3,7 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { Loader2, ShieldAlert, RefreshCw } from "lucide-react";
+import {
+  ArrowsClockwiseIcon,
+  CircleNotchIcon,
+  ShieldWarningIcon,
+} from "@phosphor-icons/react";
 
 import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
@@ -29,7 +33,7 @@ function DashboardError({
 }) {
   return (
     <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center dark:border-rose-900/50 dark:bg-rose-950/20">
-      <ShieldAlert className="mx-auto mb-3 h-8 w-8 text-rose-500" />
+      <ShieldWarningIcon className="mx-auto mb-3 h-8 w-8 text-rose-500" />
 
       <p className="text-sm font-bold text-rose-800 dark:text-rose-300">
         {title}
@@ -44,7 +48,7 @@ function DashboardError({
         onClick={onRetry}
         className="mt-4 inline-flex items-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-rose-700"
       >
-        <RefreshCw className="h-3.5 w-3.5" />
+        <ArrowsClockwiseIcon className="h-3.5 w-3.5" />
         Retry
       </button>
     </div>
@@ -95,7 +99,7 @@ export default function AdminDashboardPage() {
   if (isAuthLoading || (isAdmin && isStatsLoading)) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
+        <CircleNotchIcon className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
       </div>
     );
   }
@@ -103,7 +107,7 @@ export default function AdminDashboardPage() {
   if (!isAdmin) {
     return (
       <div className="mx-auto max-w-md py-20 text-center">
-        <ShieldAlert className="mx-auto mb-4 h-12 w-12 text-rose-500" />
+        <ShieldWarningIcon className="mx-auto mb-4 h-12 w-12 text-rose-500" />
 
         <h2 className="text-lg font-bold text-slate-900 dark:text-white">
           Access Denied
@@ -190,7 +194,7 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="flex min-h-64 items-center justify-center rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-            <Loader2 className="h-7 w-7 animate-spin text-brand-blue dark:text-cyan-400" />
+            <CircleNotchIcon className="h-7 w-7 animate-spin text-brand-blue dark:text-cyan-400" />
           </div>
         </section>
       ) : analytics ? (

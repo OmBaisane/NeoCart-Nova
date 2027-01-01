@@ -5,14 +5,14 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import {
-  Package,
-  Truck,
-  ArrowRight,
-  Loader2,
-  CheckCircle2,
-  Clock,
-  XCircle,
-} from "lucide-react";
+  ArrowRightIcon,
+  CheckCircleIcon,
+  CircleNotchIcon,
+  ClockIcon,
+  PackageIcon,
+  TruckIcon,
+  XCircleIcon,
+} from "@phosphor-icons/react";
 
 interface OrderItemSnapshot {
   product: string;
@@ -75,7 +75,7 @@ export default function OrdersPage() {
   if (isAuthLoading || (user && isLoading)) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
+        <CircleNotchIcon className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
       </div>
     );
   }
@@ -83,7 +83,7 @@ export default function OrdersPage() {
   if (!user) {
     return (
       <main className="mx-auto max-w-7xl px-4 py-20 text-center">
-        <Package className="mx-auto h-12 w-12 text-slate-300 dark:text-slate-600" />
+        <PackageIcon className="mx-auto h-12 w-12 text-slate-300 dark:text-slate-600" />
         <h1 className="mt-4 text-xl font-bold text-brand-charcoal dark:text-white">
           Sign In to View Orders
         </h1>
@@ -108,28 +108,28 @@ export default function OrdersPage() {
       case "delivered":
         return (
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border dark:border-emerald-800">
-            <CheckCircle2 className="h-3 w-3" />
+            <CheckCircleIcon className="h-3 w-3" />
             Delivered
           </span>
         );
       case "shipped":
         return (
           <span className="inline-flex items-center gap-1 rounded-full bg-cyan-50 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border dark:border-cyan-800">
-            <Truck className="h-3 w-3" />
+            <TruckIcon className="h-3 w-3" />
             Shipped
           </span>
         );
       case "cancelled":
         return (
           <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 dark:border dark:border-rose-800">
-            <XCircle className="h-3 w-3" />
+            <XCircleIcon className="h-3 w-3" />
             Cancelled
           </span>
         );
       default:
         return (
           <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 dark:border dark:border-amber-800">
-            <Clock className="h-3 w-3" />
+            <ClockIcon className="h-3 w-3" />
             {status.charAt(0).toUpperCase() + status.slice(1)}
           </span>
         );
@@ -150,7 +150,7 @@ export default function OrdersPage() {
 
       {orders.length === 0 ? (
         <div className="mt-8 sm:mt-12 rounded-2xl border border-dashed border-slate-200 bg-white p-8 sm:p-12 text-center dark:border-slate-800 dark:bg-slate-900">
-          <Package className="mx-auto h-12 w-12 text-slate-300 dark:text-slate-600" />
+          <PackageIcon className="mx-auto h-12 w-12 text-slate-300 dark:text-slate-600" />
           <h3 className="mt-4 text-sm sm:text-base font-bold text-brand-charcoal dark:text-white">
             You haven&apos;t placed any orders yet
           </h3>
@@ -163,7 +163,7 @@ export default function OrdersPage() {
             className="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand-blue px-5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-500"
           >
             <span>Browse Catalog</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRightIcon className="h-4 w-4" />
           </Link>
         </div>
       ) : (

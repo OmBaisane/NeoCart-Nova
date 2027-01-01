@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { ProductCard, ProductItem } from "@/components/ui/ProductCard";
-import { Clock } from "lucide-react";
+import { ClockIcon } from "@phosphor-icons/react";
 
 const STORAGE_KEY = "neocart_recent_viewed";
 const MAX_RECENT_PRODUCTS = 8;
@@ -73,7 +73,7 @@ export function RecentlyViewedSection() {
   return (
     <section className="mx-auto mt-12 w-full max-w-7xl px-3 sm:px-6 lg:px-8">
       <div className="mb-6 flex items-center gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
-        <Clock className="h-5 w-5 text-brand-blue dark:text-cyan-400" />
+        <ClockIcon className="h-5 w-5 text-brand-blue dark:text-cyan-400" />
 
         <h2 className="text-base font-bold text-slate-900 dark:text-white sm:text-xl">
           Recently Viewed Products

@@ -2,7 +2,11 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { AlertOctagon, RotateCcw, Home } from "lucide-react";
+import {
+  ArrowCounterClockwiseIcon,
+  HouseIcon,
+  WarningOctagonIcon,
+} from "@phosphor-icons/react";
 
 export default function GlobalError({
   error,
@@ -19,7 +23,7 @@ export default function GlobalError({
   return (
     <main className="flex min-h-[70vh] flex-col items-center justify-center px-4 py-16 text-center sm:px-6">
       <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 shadow-inner dark:bg-rose-950/40 dark:text-rose-400">
-        <AlertOctagon className="h-8 w-8" />
+        <WarningOctagonIcon className="h-8 w-8" />
       </div>
 
       <h1 className="mt-6 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl dark:text-white">
@@ -36,7 +40,7 @@ export default function GlobalError({
           onClick={() => reset()}
           className="flex items-center gap-2 rounded-xl bg-brand-blue px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-blue-500/20 transition hover:bg-blue-600 active:scale-[0.98] dark:bg-blue-600 dark:hover:bg-blue-500"
         >
-          <RotateCcw className="h-4 w-4" />
+          <ArrowCounterClockwiseIcon className="h-4 w-4" />
           <span>Try Again</span>
         </button>
 
@@ -44,8 +48,8 @@ export default function GlobalError({
           href="/"
           className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
         >
-          <Home className="h-4 w-4 text-slate-400 dark:text-slate-500" />
-          <span>Return Home</span>
+          <HouseIcon className="h-4 w-4 text-slate-400 dark:text-slate-500" />
+          <span>Return HouseIcon</span>
         </Link>
       </div>
     </main>

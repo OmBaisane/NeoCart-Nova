@@ -6,16 +6,16 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import Link from "next/link";
 import {
-  Package,
-  Search,
-  Plus,
-  AlertTriangle,
-  Loader2,
-  ChevronLeft,
-  ChevronRight,
-  Pencil,
-  Trash2,
-} from "lucide-react";
+  CaretLeftIcon,
+  CaretRightIcon,
+  CircleNotchIcon,
+  MagnifyingGlassIcon,
+  PackageIcon,
+  PencilIcon,
+  PlusIcon,
+  TrashIcon,
+  WarningIcon,
+} from "@phosphor-icons/react";
 
 interface AdminProduct {
   _id: string;
@@ -130,7 +130,7 @@ export default function AdminProductsPage() {
   if (isAuthLoading || (isLoading && !data)) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
+        <CircleNotchIcon className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
       </div>
     );
   }
@@ -158,21 +158,21 @@ export default function AdminProductsPage() {
           href="/admin/products/new"
           className="flex items-center justify-center gap-1.5 rounded-xl bg-brand-blue px-4 py-2 text-xs font-bold text-white shadow-md transition hover:bg-blue-600 dark:bg-blue-600"
         >
-          <Plus className="h-4 w-4" />
+          <PlusIcon className="h-4 w-4" />
           <span>Add New Product</span>
         </a>
       </div>
 
-      {/* Search and Filters */}
+      {/* MagnifyingGlassIcon and Filters */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div className="relative w-full max-w-md">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <MagnifyingGlassIcon className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
 
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder="Search products by name or description..."
+            placeholder="MagnifyingGlassIcon products by name or description..."
             className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs outline-none focus:border-brand-blue dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:placeholder-slate-500"
           />
         </div>
@@ -212,7 +212,7 @@ export default function AdminProductsPage() {
 
         {isFetching && (
           <span className="flex items-center gap-1.5 text-xs text-slate-400">
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            <CircleNotchIcon className="h-3.5 w-3.5 animate-spin" />
             Updating...
           </span>
         )}
@@ -221,7 +221,7 @@ export default function AdminProductsPage() {
       {/* Products Table */}
       {products.length === 0 && !isError ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <Package className="mx-auto mb-2 h-10 w-10 text-slate-300" />
+          <PackageIcon className="mx-auto mb-2 h-10 w-10 text-slate-300" />
 
           <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
             No products match your criteria.
@@ -279,7 +279,7 @@ export default function AdminProductsPage() {
                         }`}
                       >
                         {prod.stock > 0 && prod.stock <= 5 && (
-                          <AlertTriangle className="h-3.5 w-3.5" />
+                          <WarningIcon className="h-3.5 w-3.5" />
                         )}
 
                         {prod.stock <= 0 ? "Sold Out" : `${prod.stock} units`}
@@ -304,7 +304,7 @@ export default function AdminProductsPage() {
                           href={`/admin/products/${prod._id}/edit`}
                           className="inline-flex items-center gap-1 font-semibold text-brand-blue hover:underline dark:text-cyan-400"
                         >
-                          <Pencil className="h-3.5 w-3.5" />
+                          <PencilIcon className="h-3.5 w-3.5" />
                           Edit
                         </Link>
                         <button
@@ -322,9 +322,9 @@ export default function AdminProductsPage() {
                           className="inline-flex items-center gap-1 font-semibold text-rose-600 hover:underline disabled:cursor-not-allowed disabled:opacity-50 dark:text-rose-400"
                         >
                           {deleteProductMutation.isPending ? (
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            <CircleNotchIcon className="h-3.5 w-3.5 animate-spin" />
                           ) : (
-                            <Trash2 className="h-3.5 w-3.5" />
+                            <TrashIcon className="h-3.5 w-3.5" />
                           )}
                           Delete
                         </button>
@@ -359,7 +359,7 @@ export default function AdminProductsPage() {
               disabled={page <= 1 || isFetching}
               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <CaretLeftIcon className="h-4 w-4" />
               Previous
             </button>
 
@@ -372,7 +372,7 @@ export default function AdminProductsPage() {
               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               Next
-              <ChevronRight className="h-4 w-4" />
+              <CaretRightIcon className="h-4 w-4" />
             </button>
           </div>
         </div>

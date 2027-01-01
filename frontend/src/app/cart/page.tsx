@@ -7,15 +7,15 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { EmptyState } from "@/components/ui/EmptyState";
 import {
-  Trash2,
-  Plus,
-  Minus,
-  ArrowRight,
-  ShoppingBag,
-  ShieldCheck,
-  Truck,
-  Loader2,
-} from "lucide-react";
+  ArrowRightIcon,
+  CircleNotchIcon,
+  MinusIcon,
+  PlusIcon,
+  ShieldCheckIcon,
+  ShoppingBagIcon,
+  TrashIcon,
+  TruckIcon,
+} from "@phosphor-icons/react";
 
 interface CartItemPopulated {
   product: {
@@ -97,7 +97,7 @@ export default function CartPage() {
   if (isAuthLoading || (user && isCartLoading && !cartData)) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
+        <CircleNotchIcon className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
       </div>
     );
   }
@@ -107,7 +107,7 @@ export default function CartPage() {
     return (
       <main className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 text-center">
         <EmptyState
-          icon={ShoppingBag}
+          icon={ShoppingBagIcon}
           title="Your Cart is Waiting"
           description="Sign in to view your saved items, synchronize inventory, and proceed to checkout."
           actionLabel="Sign In"
@@ -128,7 +128,7 @@ export default function CartPage() {
     return (
       <main className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 text-center">
         <EmptyState
-          icon={ShoppingBag}
+          icon={ShoppingBagIcon}
           title="Your Shopping Cart is Empty"
           description="Looks like you haven't added any items to your bag yet."
           actionLabel="Explore Catalog"
@@ -213,7 +213,7 @@ export default function CartPage() {
                       className="p-1.5 text-slate-600 hover:bg-slate-200 disabled:opacity-30 rounded-l-lg dark:text-slate-300 dark:hover:bg-slate-700"
                       aria-label="Decrease quantity"
                     >
-                      <Minus className="h-3.5 w-3.5" />
+                      <MinusIcon className="h-3.5 w-3.5" />
                     </button>
                     <span className="w-8 sm:w-10 text-center text-xs font-bold text-slate-800 dark:text-slate-100">
                       {item.quantity}
@@ -232,7 +232,7 @@ export default function CartPage() {
                       className="p-1.5 text-slate-600 hover:bg-slate-200 disabled:opacity-30 rounded-r-lg dark:text-slate-300 dark:hover:bg-slate-700"
                       aria-label="Increase quantity"
                     >
-                      <Plus className="h-3.5 w-3.5" />
+                      <PlusIcon className="h-3.5 w-3.5" />
                     </button>
                   </div>
 
@@ -247,7 +247,7 @@ export default function CartPage() {
                       className="rounded-lg p-1 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
                       aria-label="Remove item"
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <TrashIcon className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
@@ -305,16 +305,16 @@ export default function CartPage() {
             className="mt-5 sm:mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-blue py-3 px-4 text-xs sm:text-sm font-bold text-white shadow-md shadow-blue-500/25 transition hover:bg-blue-600 focus:ring-2 focus:ring-brand-blue focus:ring-offset-2 dark:bg-blue-600 dark:hover:bg-blue-500"
           >
             <span>Proceed to Checkout</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRightIcon className="h-4 w-4" />
           </button>
 
           <div className="mt-5 sm:mt-6 space-y-2 text-[10px] sm:text-[11px] text-slate-400 dark:text-slate-500">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-cyan-accent dark:text-cyan-400 shrink-0" />
+              <ShieldCheckIcon className="h-4 w-4 text-cyan-accent dark:text-cyan-400 shrink-0" />
               <span>Prices verified directly against database</span>
             </div>
             <div className="flex items-center gap-2">
-              <Truck className="h-4 w-4 text-brand-blue dark:text-blue-400 shrink-0" />
+              <TruckIcon className="h-4 w-4 text-brand-blue dark:text-blue-400 shrink-0" />
               <span>Eligible for Cash on Delivery</span>
             </div>
           </div>

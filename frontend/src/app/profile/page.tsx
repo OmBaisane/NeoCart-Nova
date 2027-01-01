@@ -6,17 +6,17 @@ import { useMutation } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import {
-  User as UserIcon,
-  Mail,
-  Phone,
-  MapPin,
-  Lock,
-  ShieldCheck,
-  CheckCircle2,
-  AlertCircle,
-  Loader2,
-  KeyRound,
-} from "lucide-react";
+  CheckCircleIcon,
+  CircleNotchIcon,
+  EnvelopeIcon,
+  KeyIcon,
+  LockIcon,
+  MapPinIcon,
+  PhoneIcon,
+  ShieldCheckIcon,
+  UserIcon,
+  WarningCircleIcon,
+} from "@phosphor-icons/react";
 
 export default function ProfilePage() {
   const { user, isLoading: isAuthLoading, refetchUser } = useAuth();
@@ -116,7 +116,7 @@ export default function ProfilePage() {
   if (isAuthLoading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
+        <CircleNotchIcon className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
       </div>
     );
   }
@@ -215,14 +215,14 @@ export default function ProfilePage() {
 
             {profileSuccess && (
               <div className="flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                <CheckCircleIcon className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                 <span>Profile details updated successfully!</span>
               </div>
             )}
 
             {profileError && (
               <div className="flex items-center gap-2 rounded-xl bg-rose-50 p-3 text-xs text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
-                <AlertCircle className="h-4 w-4 shrink-0" />
+                <WarningCircleIcon className="h-4 w-4 shrink-0" />
                 <span>{profileError}</span>
               </div>
             )}
@@ -259,14 +259,14 @@ export default function ProfilePage() {
                     value={user.email}
                     className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-500 cursor-not-allowed dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-400"
                   />
-                  <Mail className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400 dark:text-slate-500" />
+                  <EnvelopeIcon className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400 dark:text-slate-500" />
                 </div>
               </div>
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Phone Number
+                PhoneIcon Number
               </label>
               <div className="relative mt-1">
                 <input
@@ -278,14 +278,14 @@ export default function ProfilePage() {
                   placeholder="+91 98765 43210"
                   className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-xs outline-none focus:border-brand-blue dark:border-slate-700 dark:bg-slate-800/80 dark:text-white dark:focus:border-cyan-500"
                 />
-                <Phone className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400 dark:text-slate-500" />
+                <PhoneIcon className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400 dark:text-slate-500" />
               </div>
             </div>
 
             {/* Saved Address Block */}
             <div className="border-t border-slate-100 pt-4 space-y-3.5 sm:space-y-4 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-brand-blue dark:text-cyan-400 shrink-0" />
+                <MapPinIcon className="h-4 w-4 text-brand-blue dark:text-cyan-400 shrink-0" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-white">
                   Default Shipping Address
                 </h3>
@@ -360,7 +360,7 @@ export default function ProfilePage() {
               className="flex items-center justify-center gap-2 rounded-xl bg-brand-blue py-2.5 px-6 text-xs font-bold text-white shadow-md shadow-blue-500/20 hover:bg-blue-600 disabled:opacity-60 dark:bg-blue-600 dark:hover:bg-blue-500"
             >
               {updateProfileMutation.isPending && (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <CircleNotchIcon className="h-3.5 w-3.5 animate-spin" />
               )}
               <span>Save Changes</span>
             </button>
@@ -386,7 +386,7 @@ export default function ProfilePage() {
             />
 
             <div className="flex items-center gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
-              <KeyRound className="h-4 w-4 text-brand-blue dark:text-cyan-400 shrink-0" />
+              <KeyIcon className="h-4 w-4 text-brand-blue dark:text-cyan-400 shrink-0" />
               <h2 className="text-xs sm:text-sm font-bold text-brand-charcoal uppercase tracking-wider dark:text-white">
                 Change Password
               </h2>
@@ -394,14 +394,14 @@ export default function ProfilePage() {
 
             {passwordSuccess && (
               <div className="flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                <CheckCircleIcon className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                 <span>Password updated successfully!</span>
               </div>
             )}
 
             {passwordError && (
               <div className="flex items-center gap-2 rounded-xl bg-rose-50 p-3 text-xs text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
-                <AlertCircle className="h-4 w-4 shrink-0" />
+                <WarningCircleIcon className="h-4 w-4 shrink-0" />
                 <span>{passwordError}</span>
               </div>
             )}
@@ -421,7 +421,7 @@ export default function ProfilePage() {
                   placeholder="••••••••"
                   className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-xs outline-none focus:border-brand-blue dark:border-slate-700 dark:bg-slate-800/80 dark:text-white dark:focus:border-cyan-500"
                 />
-                <Lock className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400 dark:text-slate-500" />
+                <LockIcon className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400 dark:text-slate-500" />
               </div>
             </div>
 
@@ -440,7 +440,7 @@ export default function ProfilePage() {
                   placeholder="••••••••"
                   className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-xs outline-none focus:border-brand-blue dark:border-slate-700 dark:bg-slate-800/80 dark:text-white dark:focus:border-cyan-500"
                 />
-                <Lock className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400 dark:text-slate-500" />
+                <LockIcon className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400 dark:text-slate-500" />
               </div>
             </div>
 
@@ -459,7 +459,7 @@ export default function ProfilePage() {
                   placeholder="••••••••"
                   className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-xs outline-none focus:border-brand-blue dark:border-slate-700 dark:bg-slate-800/80 dark:text-white dark:focus:border-cyan-500"
                 />
-                <Lock className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400 dark:text-slate-500" />
+                <LockIcon className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400 dark:text-slate-500" />
               </div>
             </div>
 
@@ -469,7 +469,7 @@ export default function ProfilePage() {
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 py-2.5 px-4 text-xs font-bold text-white hover:bg-brand-blue disabled:opacity-60 transition dark:bg-slate-800 dark:hover:bg-cyan-600"
             >
               {changePasswordMutation.isPending && (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <CircleNotchIcon className="h-3.5 w-3.5 animate-spin" />
               )}
               <span>Update Password</span>
             </button>
@@ -478,7 +478,7 @@ export default function ProfilePage() {
           {/* Security Information Box */}
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 space-y-2 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
             <div className="flex items-center gap-2 font-bold text-slate-700 dark:text-slate-200">
-              <ShieldCheck className="h-4 w-4 text-brand-blue dark:text-cyan-400 shrink-0" />
+              <ShieldCheckIcon className="h-4 w-4 text-brand-blue dark:text-cyan-400 shrink-0" />
               <span>Security Standards</span>
             </div>
             <p className="leading-relaxed text-[10px] sm:text-[11px]">

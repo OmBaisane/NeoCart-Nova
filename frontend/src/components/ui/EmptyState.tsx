@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { LucideIcon, PackageOpen } from "lucide-react";
+import type { Icon } from "@phosphor-icons/react";
+import { PackageIcon } from "@phosphor-icons/react/ssr";
 
 interface EmptyStateProps {
-  icon?: LucideIcon;
+  icon?: Icon;
   title: string;
   description: string;
   actionLabel?: string;
@@ -11,7 +12,7 @@ interface EmptyStateProps {
 }
 
 export function EmptyState({
-  icon: Icon = PackageOpen,
+  icon: IconComponent = PackageIcon,
   title,
   description,
   actionLabel,
@@ -21,7 +22,7 @@ export function EmptyState({
   return (
     <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 bg-white p-6 sm:p-12 text-center shadow-2xs dark:border-slate-800 dark:bg-slate-900">
       <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl bg-slate-50 text-slate-400 dark:bg-slate-800 dark:text-slate-500">
-        <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
+        <IconComponent className="h-6 w-6 sm:h-7 sm:w-7" />
       </div>
 
       <h3 className="mt-3.5 sm:mt-4 text-sm sm:text-lg font-bold text-slate-900 dark:text-white">

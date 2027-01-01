@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Star, Loader2 } from "lucide-react";
+import { CircleNotchIcon, StarIcon } from "@phosphor-icons/react";
 
 interface ReviewFormProps {
   isLoggedIn: boolean;
@@ -59,7 +59,7 @@ export default function ReviewForm({
                 aria-pressed={rating === value}
                 className="rounded p-1 transition hover:scale-110"
               >
-                <Star
+                <StarIcon
                   className={`h-6 w-6 ${
                     value <= rating
                       ? "fill-yellow-400 text-yellow-400"
@@ -105,7 +105,7 @@ export default function ReviewForm({
         disabled={isSubmitting || rating < 1 || !comment.trim()}
         className="mt-4 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
+        {isSubmitting && <CircleNotchIcon className="h-4 w-4 animate-spin" />}
         Submit Review
       </button>
     </div>

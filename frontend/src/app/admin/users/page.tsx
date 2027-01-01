@@ -5,15 +5,15 @@ import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import {
-  Users,
-  Search,
-  Loader2,
-  Mail,
-  Phone,
-  Calendar,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+  CalendarIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+  CircleNotchIcon,
+  EnvelopeIcon,
+  MagnifyingGlassIcon,
+  PhoneIcon,
+  UsersIcon,
+} from "@phosphor-icons/react";
 
 interface AdminUser {
   _id: string;
@@ -74,7 +74,7 @@ export default function AdminUsersPage() {
   if (isAuthLoading || (isLoading && !data)) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
+        <CircleNotchIcon className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
       </div>
     );
   }
@@ -98,15 +98,15 @@ export default function AdminUsersPage() {
         </div>
       </div>
 
-      {/* Search Bar */}
+      {/* MagnifyingGlassIcon Bar */}
       <div className="relative max-w-md">
-        <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+        <MagnifyingGlassIcon className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
 
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => handleSearchChange(e.target.value)}
-          placeholder="Search customers by name or email..."
+          placeholder="MagnifyingGlassIcon customers by name or email..."
           className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs outline-none focus:border-brand-blue dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:placeholder-slate-500"
         />
       </div>
@@ -127,7 +127,7 @@ export default function AdminUsersPage() {
 
         {isFetching && (
           <span className="flex items-center gap-1.5 text-xs text-slate-400">
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            <CircleNotchIcon className="h-3.5 w-3.5 animate-spin" />
             Updating...
           </span>
         )}
@@ -140,10 +140,10 @@ export default function AdminUsersPage() {
         </div>
       )}
 
-      {/* Users Table */}
+      {/* UsersIcon Table */}
       {users.length === 0 && !isError ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <Users className="mx-auto mb-2 h-10 w-10 text-slate-300" />
+          <UsersIcon className="mx-auto mb-2 h-10 w-10 text-slate-300" />
 
           <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
             No registered customers found.
@@ -157,7 +157,7 @@ export default function AdminUsersPage() {
                 <tr>
                   <th className="px-4 py-3">Customer Name</th>
                   <th className="px-4 py-3">Email Address</th>
-                  <th className="px-4 py-3">Phone Number</th>
+                  <th className="px-4 py-3">PhoneIcon Number</th>
                   <th className="px-4 py-3">Joined Date</th>
                   <th className="px-4 py-3 text-right">Role</th>
                 </tr>
@@ -175,7 +175,7 @@ export default function AdminUsersPage() {
 
                     <td className="px-4 py-3">
                       <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-                        <Mail className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                        <EnvelopeIcon className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                         {usr.email}
                       </span>
                     </td>
@@ -183,7 +183,7 @@ export default function AdminUsersPage() {
                     <td className="px-4 py-3">
                       {usr.phone ? (
                         <span className="inline-flex items-center gap-1.5">
-                          <Phone className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                          <PhoneIcon className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                           {usr.phone}
                         </span>
                       ) : (
@@ -195,7 +195,7 @@ export default function AdminUsersPage() {
 
                     <td className="px-4 py-3">
                       <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
-                        <Calendar className="h-3.5 w-3.5 shrink-0" />
+                        <CalendarIcon className="h-3.5 w-3.5 shrink-0" />
                         {new Date(usr.createdAt).toLocaleDateString()}
                       </span>
                     </td>
@@ -234,7 +234,7 @@ export default function AdminUsersPage() {
               disabled={page <= 1 || isFetching}
               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <CaretLeftIcon className="h-4 w-4" />
               Previous
             </button>
 
@@ -247,7 +247,7 @@ export default function AdminUsersPage() {
               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               Next
-              <ChevronRight className="h-4 w-4" />
+              <CaretRightIcon className="h-4 w-4" />
             </button>
           </div>
         </div>

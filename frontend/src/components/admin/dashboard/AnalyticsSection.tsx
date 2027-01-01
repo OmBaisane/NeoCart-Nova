@@ -1,4 +1,9 @@
-import { BarChart3, DollarSign, ShoppingCart, Wallet } from "lucide-react";
+import {
+  ChartBarIcon,
+  CurrencyDollarIcon,
+  ShoppingCartIcon,
+  WalletIcon,
+} from "@phosphor-icons/react/ssr";
 import type { AnalyticsData, AnalyticsRange } from "./types";
 import MetricCard from "./MetricCard";
 import RevenueChart from "./RevenueChart";
@@ -30,7 +35,7 @@ export default function AnalyticsSection({
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
-            <BarChart3 className="text-violet-400" size={21} />
+            <ChartBarIcon className="text-violet-400" size={21} />
             <h2 className="text-xl font-bold text-white">Business Analytics</h2>
           </div>
           <p className="mt-1 text-sm text-gray-400">
@@ -61,7 +66,7 @@ export default function AnalyticsSection({
           label="Period Revenue"
           value={formatCurrency(analytics.summary.totalRevenue)}
           description="Non-cancelled orders"
-          icon={<DollarSign size={20} />}
+          icon={<CurrencyDollarIcon size={20} />}
           iconClassName="bg-emerald-500/10 text-emerald-400"
         />
 
@@ -69,7 +74,7 @@ export default function AnalyticsSection({
           label="Average Order Value"
           value={formatCurrency(analytics.summary.averageOrderValue)}
           description="Per non-cancelled order"
-          icon={<ShoppingCart size={20} />}
+          icon={<ShoppingCartIcon size={20} />}
           iconClassName="bg-blue-500/10 text-blue-400"
         />
 
@@ -77,7 +82,7 @@ export default function AnalyticsSection({
           label="Paid Revenue"
           value={formatCurrency(analytics.summary.paidRevenue)}
           description={`${analytics.summary.paidOrders} paid orders`}
-          icon={<Wallet size={20} />}
+          icon={<WalletIcon size={20} />}
           iconClassName="bg-violet-500/10 text-violet-400"
         />
 
@@ -85,7 +90,7 @@ export default function AnalyticsSection({
           label="Sales Orders"
           value={analytics.summary.totalSalesOrders}
           description="Excludes cancelled orders"
-          icon={<ShoppingCart size={20} />}
+          icon={<ShoppingCartIcon size={20} />}
           iconClassName="bg-amber-500/10 text-amber-400"
         />
       </div>

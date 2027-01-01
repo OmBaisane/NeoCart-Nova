@@ -1,4 +1,4 @@
-import { Package } from "lucide-react";
+import { PackageIcon } from "@phosphor-icons/react/ssr";
 import type { TopProduct } from "./types";
 import { formatCurrency } from "./utils";
 
@@ -22,7 +22,7 @@ export default function TopProducts({ products }: TopProductsProps) {
           </p>
         </div>
 
-        <Package className="h-5 w-5 text-purple-500" />
+        <PackageIcon className="h-5 w-5 text-purple-500" />
       </div>
 
       {!products.length ? (

@@ -1,4 +1,9 @@
-import { DollarSign, Package, ShoppingBag, Users } from "lucide-react";
+import {
+  CurrencyDollarIcon,
+  PackageIcon,
+  ShoppingBagIcon,
+  UsersIcon,
+} from "@phosphor-icons/react/ssr";
 import type { AdminStats } from "./types";
 import { formatCurrency } from "./utils";
 import MetricCard from "./MetricCard";
@@ -13,28 +18,28 @@ export default function DashboardStats({ stats }: DashboardStatsProps) {
       <MetricCard
         label="Total Revenue"
         value={formatCurrency(stats.totalRevenue)}
-        icon={<DollarSign size={20} />}
+        icon={<CurrencyDollarIcon size={20} />}
         iconClassName="bg-emerald-500/10 text-emerald-400"
       />
 
       <MetricCard
         label="Total Orders"
         value={stats.totalOrders}
-        icon={<ShoppingBag size={20} />}
+        icon={<ShoppingBagIcon size={20} />}
         iconClassName="bg-blue-500/10 text-blue-400"
       />
 
       <MetricCard
         label="Total Products"
         value={stats.totalProducts}
-        icon={<Package size={20} />}
+        icon={<PackageIcon size={20} />}
         iconClassName="bg-violet-500/10 text-violet-400"
       />
 
       <MetricCard
-        label="Total Users"
+        label="Total UsersIcon"
         value={stats.totalUsers}
-        icon={<Users size={20} />}
+        icon={<UsersIcon size={20} />}
         iconClassName="bg-amber-500/10 text-amber-400"
       />
     </section>

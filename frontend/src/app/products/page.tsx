@@ -8,13 +8,13 @@ import { ProductCard, ProductItem } from "@/components/ui/ProductCard";
 import { ProductGridSkeleton } from "@/components/ui/Skeletons";
 import { EmptyState } from "@/components/ui/EmptyState";
 import {
-  SlidersHorizontal,
-  ChevronLeft,
-  ChevronRight,
-  X,
-  Layers,
-  Check,
-} from "lucide-react";
+  CaretLeftIcon,
+  CaretRightIcon,
+  CheckIcon,
+  SlidersHorizontalIcon,
+  StackIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 
 interface CategoryItem {
   _id: string;
@@ -298,7 +298,7 @@ function ProductsContent() {
             onClick={() => setMobileFilterOpen(true)}
             className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 md:hidden"
           >
-            <SlidersHorizontal className="h-4 w-4" />
+            <SlidersHorizontalIcon className="h-4 w-4" />
             <span>Filters</span>
           </button>
 
@@ -338,7 +338,7 @@ function ProductsContent() {
                 className="rounded-md p-1 hover:bg-slate-200 dark:hover:bg-slate-800"
                 aria-label="Clear Search"
               >
-                <X className="h-3.5 w-3.5 text-slate-500" />
+                <XIcon className="h-3.5 w-3.5 text-slate-500" />
               </button>
             </div>
           )}
@@ -371,7 +371,7 @@ function ProductsContent() {
           <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 dark:border-slate-800">
               <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                <Layers className="h-3.5 w-3.5" />
+                <StackIcon className="h-3.5 w-3.5" />
                 <span>Categories</span>
               </span>
 
@@ -444,7 +444,7 @@ function ProductsContent() {
                     className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                     aria-label="Close filters"
                   >
-                    <X className="h-5 w-5" />
+                    <XIcon className="h-5 w-5" />
                   </button>
                 </div>
 
@@ -487,7 +487,7 @@ function ProductsContent() {
                   >
                     <span>All</span>
                     {currentCategory === "all" && (
-                      <Check className="h-3.5 w-3.5" />
+                      <CheckIcon className="h-3.5 w-3.5" />
                     )}
                   </button>
 
@@ -507,7 +507,7 @@ function ProductsContent() {
                     >
                       <span>{cat.name}</span>
                       {currentCategory === cat.slug && (
-                        <Check className="h-3.5 w-3.5" />
+                        <CheckIcon className="h-3.5 w-3.5" />
                       )}
                     </button>
                   ))}
@@ -567,7 +567,7 @@ function ProductsContent() {
                       }
                       className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition hover:bg-slate-50 disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                     >
-                      <ChevronLeft className="h-3.5 w-3.5" />
+                      <CaretLeftIcon className="h-3.5 w-3.5" />
                       <span>Prev</span>
                     </button>
 
@@ -585,7 +585,7 @@ function ProductsContent() {
                       className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition hover:bg-slate-50 disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                     >
                       <span>Next</span>
-                      <ChevronRight className="h-3.5 w-3.5" />
+                      <CaretRightIcon className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </div>

@@ -1,6 +1,11 @@
 "use client";
 
-import { MessageSquare, Loader2, RefreshCw } from "lucide-react";
+import {
+  ChatCenteredTextIcon,
+  CircleNotchIcon,
+  ArrowsClockwiseIcon,
+} from "@phosphor-icons/react";
+
 import ReviewForm from "@/components/products/ReviewForm";
 import ReviewCard, { ReviewItem } from "@/components/products/ReviewCard";
 
@@ -75,7 +80,7 @@ export default function ProductReviews({
         <div className="space-y-4">
           {isLoading ? (
             <div className="flex items-center justify-center gap-2 py-12 text-sm text-muted-foreground">
-              <Loader2 className="h-5 w-5 animate-spin" />
+              <CircleNotchIcon className="h-5 w-5 animate-spin" />
               Loading reviews...
             </div>
           ) : isError ? (
@@ -88,13 +93,13 @@ export default function ProductReviews({
                 onClick={onRetry}
                 className="mt-3 inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
               >
-                <RefreshCw className="h-4 w-4" />
+                <ArrowsClockwiseIcon className="h-4 w-4" />
                 Try Again
               </button>
             </div>
           ) : reviews.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border p-8 text-center">
-              <MessageSquare className="mx-auto h-8 w-8 text-muted-foreground" />
+              <ChatCenteredTextIcon className="mx-auto h-8 w-8 text-muted-foreground" />
               <p className="mt-3 font-medium">No reviews yet</p>
               <p className="mt-1 text-sm text-muted-foreground">
                 Be the first to share your experience.

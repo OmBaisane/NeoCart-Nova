@@ -7,19 +7,19 @@ import { useAuth } from "@/context/AuthContext";
 import { Logo } from "@/components/layout/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import {
-  LayoutDashboard,
-  Package,
-  ShoppingBag,
-  Users,
-  Store,
-  ShieldCheck,
-  LogOut,
-  Loader2,
-  ChevronRight,
-  Menu,
-  X,
-  Tags,
-} from "lucide-react";
+  SquaresFourIcon,
+  PackageIcon,
+  ShoppingBagIcon,
+  UsersIcon,
+  StorefrontIcon,
+  ShieldCheckIcon,
+  SignOutIcon,
+  CircleNotchIcon,
+  CaretRightIcon,
+  ListIcon,
+  XIcon,
+  TagIcon,
+} from "@phosphor-icons/react";
 
 export default function AdminLayout({
   children,
@@ -50,7 +50,7 @@ export default function AdminLayout({
   if (isLoading || !user || user.role !== "admin") {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-slate-900 text-white">
-        <Loader2
+        <CircleNotchIcon
           className="h-8 w-8 animate-spin text-cyan-400"
           aria-hidden="true"
         />
@@ -65,31 +65,31 @@ export default function AdminLayout({
     {
       name: "Overview",
       href: "/admin",
-      icon: LayoutDashboard,
+      icon: SquaresFourIcon,
       active: pathname === "/admin",
     },
     {
       name: "Products Catalog",
       href: "/admin/products",
-      icon: Package,
+      icon: PackageIcon,
       active: pathname.startsWith("/admin/products"),
     },
     {
       name: "Categories",
       href: "/admin/categories",
-      icon: Tags,
+      icon: TagIcon,
       active: pathname.startsWith("/admin/categories"),
     },
     {
       name: "Customer Orders",
       href: "/admin/orders",
-      icon: ShoppingBag,
+      icon: ShoppingBagIcon,
       active: pathname.startsWith("/admin/orders"),
     },
     {
       name: "User Directory",
       href: "/admin/users",
-      icon: Users,
+      icon: UsersIcon,
       active: pathname.startsWith("/admin/users"),
     },
   ];
@@ -132,7 +132,10 @@ export default function AdminLayout({
                     <span>{link.name}</span>
                   </div>
                   {link.active && (
-                    <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <CaretRightIcon
+                      className="h-3.5 w-3.5"
+                      aria-hidden="true"
+                    />
                   )}
                 </Link>
               );
@@ -145,7 +148,7 @@ export default function AdminLayout({
             href="/"
             className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
           >
-            <Store
+            <StorefrontIcon
               className="h-4 w-4 text-slate-500 dark:text-slate-400"
               aria-hidden="true"
             />
@@ -157,7 +160,7 @@ export default function AdminLayout({
             onClick={handleLogout}
             className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-rose-600 transition hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40"
           >
-            <LogOut className="h-4 w-4" aria-hidden="true" />
+            <SignOutIcon className="h-4 w-4" aria-hidden="true" />
             <span>Sign Out</span>
           </button>
         </div>
@@ -195,7 +198,7 @@ export default function AdminLayout({
                   className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
                   aria-label="Close navigation drawer"
                 >
-                  <X className="h-5 w-5" aria-hidden="true" />
+                  <XIcon className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
@@ -218,7 +221,7 @@ export default function AdminLayout({
                         <span>{link.name}</span>
                       </div>
                       {link.active && (
-                        <ChevronRight
+                        <CaretRightIcon
                           className="h-3.5 w-3.5"
                           aria-hidden="true"
                         />
@@ -235,7 +238,7 @@ export default function AdminLayout({
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
               >
-                <Store
+                <StorefrontIcon
                   className="h-4 w-4 text-slate-500 dark:text-slate-400"
                   aria-hidden="true"
                 />
@@ -247,7 +250,7 @@ export default function AdminLayout({
                 onClick={handleLogout}
                 className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold text-rose-600 transition hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40"
               >
-                <LogOut className="h-4 w-4" aria-hidden="true" />
+                <SignOutIcon className="h-4 w-4" aria-hidden="true" />
                 <span>Sign Out</span>
               </button>
             </div>
@@ -268,11 +271,11 @@ export default function AdminLayout({
               aria-expanded={mobileMenuOpen}
               aria-controls="admin-mobile-drawer"
             >
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <ListIcon className="h-5 w-5" aria-hidden="true" />
             </button>
 
             <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-              <ShieldCheck
+              <ShieldCheckIcon
                 className="h-4 w-4 shrink-0 text-brand-blue dark:text-cyan-400"
                 aria-hidden="true"
               />

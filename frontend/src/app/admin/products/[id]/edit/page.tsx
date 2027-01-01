@@ -6,7 +6,11 @@ import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { ProductForm, ProductFormData } from "../../components/ProductForm";
-import { ArrowLeft, Loader2, AlertCircle } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  CircleNotchIcon,
+  WarningCircleIcon,
+} from "@phosphor-icons/react";
 
 interface AdminProductDetails {
   _id: string;
@@ -63,7 +67,7 @@ export default function EditProductPage({
   if (isLoading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
+        <CircleNotchIcon className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
       </div>
     );
   }
@@ -71,7 +75,7 @@ export default function EditProductPage({
   if (isError || !product) {
     return (
       <main className="mx-auto max-w-4xl p-8 sm:p-12 text-center">
-        <AlertCircle className="mx-auto h-10 w-10 text-rose-500" />
+        <WarningCircleIcon className="mx-auto h-10 w-10 text-rose-500" />
         <h2 className="mt-3 text-base font-bold text-brand-charcoal dark:text-white">
           Product Not Found
         </h2>
@@ -113,7 +117,7 @@ export default function EditProductPage({
           className="rounded-xl border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50 hover:text-brand-blue shrink-0 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-cyan-400"
           aria-label="Back to inventory"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeftIcon className="h-4 w-4" />
         </Link>
         <div className="min-w-0">
           <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight text-brand-charcoal dark:text-white truncate">

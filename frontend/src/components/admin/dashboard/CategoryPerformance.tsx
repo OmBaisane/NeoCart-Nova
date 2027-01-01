@@ -1,4 +1,4 @@
-import { Layers3 } from "lucide-react";
+import { StackPlusIcon } from "@phosphor-icons/react/ssr";
 import type { CategoryPerformance as CategoryPerformanceType } from "./types";
 import { formatCurrency } from "./utils";
 
@@ -15,7 +15,7 @@ export default function CategoryPerformance({
     <section className="rounded-2xl border border-white/10 bg-white/3 p-5">
       <div className="mb-5 flex items-center gap-3">
         <div className="rounded-xl bg-violet-500/10 p-2 text-violet-400">
-          <Layers3 size={19} />
+          <StackPlusIcon size={19} />
         </div>
         <div>
           <h3 className="font-semibold text-white">Category Performance</h3>

@@ -6,7 +6,13 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { api } from "@/lib/api";
 import { Logo } from "@/components/layout/Logo";
-import { Mail, Lock, AlertCircle, ArrowRight, Loader2 } from "lucide-react";
+import {
+  ArrowRightIcon,
+  CircleNotchIcon,
+  EnvelopeIcon,
+  LockIcon,
+  WarningCircleIcon,
+} from "@phosphor-icons/react";
 
 function getSafeRedirect(): string | null {
   const params = new URLSearchParams(window.location.search);
@@ -106,7 +112,7 @@ export default function LoginPage() {
             role="alert"
             className="flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300"
           >
-            <AlertCircle className="h-4 w-4 shrink-0" />
+            <WarningCircleIcon className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
@@ -130,7 +136,7 @@ export default function LoginPage() {
                 placeholder="name@example.com"
                 className="w-full rounded-lg border border-slate-300 py-2.5 pl-10 pr-4 text-xs sm:text-sm text-brand-charcoal outline-none transition placeholder:text-slate-400 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 dark:border-slate-700 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-cyan-500 dark:focus:ring-cyan-500/20"
               />
-              <Mail className="absolute left-3.5 top-3 h-4 w-4 text-slate-400 dark:text-slate-500" />
+              <EnvelopeIcon className="absolute left-3.5 top-3 h-4 w-4 text-slate-400 dark:text-slate-500" />
             </div>
           </div>
 
@@ -152,7 +158,7 @@ export default function LoginPage() {
                 placeholder="••••••••"
                 className="w-full rounded-lg border border-slate-300 py-2.5 pl-10 pr-4 text-xs sm:text-sm text-brand-charcoal outline-none transition placeholder:text-slate-400 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 dark:border-slate-700 dark:bg-slate-800/80 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-cyan-500 dark:focus:ring-cyan-500/20"
               />
-              <Lock className="absolute left-3.5 top-3 h-4 w-4 text-slate-400 dark:text-slate-500" />
+              <LockIcon className="absolute left-3.5 top-3 h-4 w-4 text-slate-400 dark:text-slate-500" />
             </div>
           </div>
 
@@ -163,13 +169,13 @@ export default function LoginPage() {
           >
             {isSubmitting ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <CircleNotchIcon className="h-4 w-4 animate-spin" />
                 <span>Signing in...</span>
               </>
             ) : (
               <>
                 <span>Sign In</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRightIcon className="h-4 w-4" />
               </>
             )}
           </button>

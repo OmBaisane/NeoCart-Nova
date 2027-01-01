@@ -1,7 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Star, Pencil, Trash2, Loader2, X, Check } from "lucide-react";
+import {
+  CheckIcon,
+  CircleNotchIcon,
+  PencilIcon,
+  StarIcon,
+  TrashIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 
 export interface ReviewItem {
   _id: string;
@@ -89,7 +96,7 @@ export default function ReviewCard({
         {!isEditing && (
           <div className="flex items-center gap-1">
             {Array.from({ length: 5 }).map((_, index) => (
-              <Star
+              <StarIcon
                 key={index}
                 className={`h-4 w-4 ${
                   index < review.rating
@@ -117,7 +124,7 @@ export default function ReviewCard({
                   aria-pressed={rating === value}
                   className="rounded p-1"
                 >
-                  <Star
+                  <StarIcon
                     className={`h-5 w-5 ${
                       value <= rating
                         ? "fill-yellow-400 text-yellow-400"
@@ -146,9 +153,9 @@ export default function ReviewCard({
               className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-50"
             >
               {isUpdating ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <CircleNotchIcon className="h-4 w-4 animate-spin" />
               ) : (
-                <Check className="h-4 w-4" />
+                <CheckIcon className="h-4 w-4" />
               )}
               Save
             </button>
@@ -159,7 +166,7 @@ export default function ReviewCard({
               disabled={isUpdating}
               className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted disabled:opacity-50"
             >
-              <X className="h-4 w-4" />
+              <XIcon className="h-4 w-4" />
               Cancel
             </button>
           </div>
@@ -178,7 +185,7 @@ export default function ReviewCard({
                 disabled={isUpdating || isDeleting}
                 className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-xs font-medium transition hover:bg-muted disabled:opacity-50"
               >
-                <Pencil className="h-3.5 w-3.5" />
+                <PencilIcon className="h-3.5 w-3.5" />
                 Edit
               </button>
 
@@ -189,9 +196,9 @@ export default function ReviewCard({
                 className="inline-flex items-center gap-2 rounded-lg border border-destructive/30 px-3 py-2 text-xs font-medium text-destructive transition hover:bg-destructive/10 disabled:opacity-50"
               >
                 {isDeleting ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  <CircleNotchIcon className="h-3.5 w-3.5 animate-spin" />
                 ) : (
-                  <Trash2 className="h-3.5 w-3.5" />
+                  <TrashIcon className="h-3.5 w-3.5" />
                 )}
                 Delete
               </button>

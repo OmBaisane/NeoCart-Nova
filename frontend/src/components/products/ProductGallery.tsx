@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart, Loader2 } from "lucide-react";
+import { CircleNotchIcon, HeartIcon } from "@phosphor-icons/react";
 import { ProductItem } from "@/components/ui/ProductCard";
 
 interface ProductGalleryProps {
@@ -63,9 +63,9 @@ export default function ProductGallery({
           className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/90 shadow-md transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isWishlistLoading ? (
-            <Loader2 className="h-5 w-5 animate-spin" />
+            <CircleNotchIcon className="h-5 w-5 animate-spin" />
           ) : (
-            <Heart
+            <HeartIcon
               className={`h-5 w-5 transition ${
                 isInWishlist ? "fill-red-500 text-red-500" : "text-foreground"
               }`}

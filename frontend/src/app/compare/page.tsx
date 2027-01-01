@@ -6,7 +6,14 @@ import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { ProductItem } from "@/components/ui/ProductCard";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { Scale, Trash2, Loader2, Star, ArrowRight, X } from "lucide-react";
+import {
+  ArrowRightIcon,
+  CircleNotchIcon,
+  ScalesIcon,
+  StarIcon,
+  TrashIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 
 const STORAGE_KEY = "neocart_compare";
 const MAX_COMPARE_PRODUCTS = 4;
@@ -94,7 +101,7 @@ export default function ComparePage() {
   if (!storageLoaded || isLoading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
+        <CircleNotchIcon className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
       </div>
     );
   }
@@ -118,7 +125,7 @@ export default function ComparePage() {
             onClick={handleClear}
             className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 sm:self-auto dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300"
           >
-            <Trash2 className="h-4 w-4" />
+            <TrashIcon className="h-4 w-4" />
             Clear Comparison
           </button>
         )}
@@ -127,7 +134,7 @@ export default function ComparePage() {
       {products.length === 0 ? (
         <div className="py-12">
           <EmptyState
-            icon={Scale}
+            icon={ScalesIcon}
             title="No products selected for comparison"
             description="Add products to your comparison list from product pages. You can compare up to 4 products."
             actionLabel="Browse Catalog"
@@ -142,7 +149,7 @@ export default function ComparePage() {
               className="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:underline dark:text-cyan-400"
             >
               Add another product
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRightIcon className="h-4 w-4" />
             </Link>
           )}
 
@@ -174,7 +181,7 @@ export default function ComparePage() {
                           aria-label={`Remove ${product.name} from comparison`}
                           className="absolute right-2 top-2 rounded-full bg-white/90 p-1.5 text-rose-600 shadow-sm transition hover:bg-rose-50 dark:bg-slate-900/90"
                         >
-                          <X className="h-3.5 w-3.5" />
+                          <XIcon className="h-3.5 w-3.5" />
                         </button>
                       </div>
 
@@ -190,7 +197,7 @@ export default function ComparePage() {
                         className="mt-2 flex items-center justify-center gap-1 text-xs font-semibold text-brand-blue hover:underline dark:text-cyan-400"
                       >
                         View Product
-                        <ArrowRight className="h-3 w-3" />
+                        <ArrowRightIcon className="h-3 w-3" />
                       </Link>
                     </td>
                   ))}
@@ -251,7 +258,7 @@ export default function ComparePage() {
                   {products.map((product) => (
                     <td key={product._id} className="p-4">
                       <div className="flex items-center gap-1 font-bold text-amber-500">
-                        <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+                        <StarIcon className="h-4 w-4 fill-amber-400 text-amber-400" />
                         <span>
                           {product.rating > 0
                             ? product.rating.toFixed(1)

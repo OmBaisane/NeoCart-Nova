@@ -8,21 +8,21 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { EmptyState } from "@/components/ui/EmptyState";
 import {
-  ShieldCheck,
-  Truck,
-  CreditCard,
-  MapPin,
-  Phone,
-  User as UserIcon,
-  CheckCircle2,
-  AlertCircle,
-  AlertTriangle,
-  Loader2,
-  Lock,
-  ShoppingBag,
-  ArrowRight,
-  RefreshCw,
-} from "lucide-react";
+  ArrowRightIcon,
+  ArrowsClockwiseIcon,
+  CheckCircleIcon,
+  CircleNotchIcon,
+  CreditCardIcon,
+  LockIcon,
+  MapPinIcon,
+  PhoneIcon,
+  ShieldCheckIcon,
+  ShoppingBagIcon,
+  TruckIcon,
+  UserIcon,
+  WarningCircleIcon,
+  WarningIcon,
+} from "@phosphor-icons/react";
 
 interface ShippingAddressState {
   fullName: string;
@@ -207,7 +207,7 @@ export default function CheckoutPage() {
   if (isAuthLoading || (user && isCartLoading && !cartData)) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
+        <CircleNotchIcon className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
       </div>
     );
   }
@@ -220,7 +220,7 @@ export default function CheckoutPage() {
     return (
       <main className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-md rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center dark:border-rose-900/50 dark:bg-rose-950/30">
-          <AlertCircle className="mx-auto h-8 w-8 text-rose-600 dark:text-rose-400" />
+          <WarningCircleIcon className="mx-auto h-8 w-8 text-rose-600 dark:text-rose-400" />
           <h2 className="mt-3 text-sm font-bold text-rose-900 dark:text-rose-200">
             Unable to Load Your Cart
           </h2>
@@ -232,7 +232,7 @@ export default function CheckoutPage() {
             onClick={() => void refetchCart()}
             className="mt-4 inline-flex items-center gap-2 rounded-lg bg-brand-blue px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-600"
           >
-            <RefreshCw className="h-3.5 w-3.5" />
+            <ArrowsClockwiseIcon className="h-3.5 w-3.5" />
             Retry
           </button>
         </div>
@@ -249,7 +249,7 @@ export default function CheckoutPage() {
     return (
       <main className="mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
         <EmptyState
-          icon={ShoppingBag}
+          icon={ShoppingBagIcon}
           title="Cannot Checkout With an Empty Bag"
           description="You must add items to your cart before proceeding to checkout."
           actionLabel="Return to Catalog"
@@ -345,7 +345,7 @@ export default function CheckoutPage() {
       {hasStockErrors && (
         <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-900/60 dark:bg-amber-950/40">
           <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+            <WarningIcon className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
 
             <div className="flex-1 space-y-1.5">
               <h3 className="text-xs font-bold text-amber-900 sm:text-sm dark:text-amber-200">
@@ -373,7 +373,7 @@ export default function CheckoutPage() {
                   className="inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-amber-700"
                 >
                   <span>Update Cart Items</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRightIcon className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>
@@ -385,7 +385,7 @@ export default function CheckoutPage() {
       {isValidationUnavailable && !hasStockErrors && (
         <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-rose-900/50 dark:bg-rose-950/30">
           <div className="flex items-start gap-2">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
+            <WarningCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
             <div>
               <h3 className="text-xs font-bold text-rose-800 dark:text-rose-300">
                 Inventory Verification Failed
@@ -404,9 +404,9 @@ export default function CheckoutPage() {
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-rose-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isValidationFetching ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <CircleNotchIcon className="h-3.5 w-3.5 animate-spin" />
             ) : (
-              <RefreshCw className="h-3.5 w-3.5" />
+              <ArrowsClockwiseIcon className="h-3.5 w-3.5" />
             )}
             Retry Verification
           </button>
@@ -422,7 +422,7 @@ export default function CheckoutPage() {
                 role="alert"
                 className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-semibold text-rose-700 sm:p-4 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300"
               >
-                <AlertCircle className="h-4 w-4 shrink-0" />
+                <WarningCircleIcon className="h-4 w-4 shrink-0" />
                 <span>{validationError}</span>
               </div>
             )}
@@ -430,7 +430,7 @@ export default function CheckoutPage() {
             {/* Shipping Information */}
             <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs sm:p-6 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-center gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
-                <MapPin className="h-4 w-4 text-brand-blue dark:text-cyan-400" />
+                <MapPinIcon className="h-4 w-4 text-brand-blue dark:text-cyan-400" />
                 <h2 className="text-xs font-bold uppercase tracking-wider text-brand-charcoal sm:text-sm dark:text-white">
                   1. Shipping Information
                 </h2>
@@ -465,7 +465,7 @@ export default function CheckoutPage() {
                     htmlFor="phone"
                     className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
                   >
-                    Mobile Phone Number *
+                    Mobile PhoneIcon Number *
                   </label>
                   <div className="relative mt-1">
                     <input
@@ -479,7 +479,7 @@ export default function CheckoutPage() {
                       placeholder="+91 9876543210"
                       className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-xs outline-none focus:border-brand-blue dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-cyan-500"
                     />
-                    <Phone className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400 dark:text-slate-500" />
+                    <PhoneIcon className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400 dark:text-slate-500" />
                   </div>
                 </div>
               </div>
@@ -570,7 +570,7 @@ export default function CheckoutPage() {
             {/* Payment Method */}
             <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs sm:p-6 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-center gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
-                <CreditCard className="h-4 w-4 text-brand-blue dark:text-cyan-400" />
+                <CreditCardIcon className="h-4 w-4 text-brand-blue dark:text-cyan-400" />
                 <h2 className="text-xs font-bold uppercase tracking-wider text-brand-charcoal sm:text-sm dark:text-white">
                   2. Payment Method
                 </h2>
@@ -579,7 +579,7 @@ export default function CheckoutPage() {
               <div className="flex items-start justify-between gap-3 rounded-xl border-2 border-brand-blue bg-blue-50/40 p-3.5 sm:items-center sm:p-4 dark:border-cyan-500 dark:bg-cyan-950/20">
                 <div className="flex items-start gap-3 sm:items-center">
                   <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-blue text-white sm:mt-0 sm:h-10 sm:w-10 dark:bg-cyan-600">
-                    <Truck className="h-4 w-4 sm:h-5 sm:w-5" />
+                    <TruckIcon className="h-4 w-4 sm:h-5 sm:w-5" />
                   </div>
                   <div>
                     <h3 className="text-xs font-bold text-brand-charcoal sm:text-sm dark:text-white">
@@ -591,7 +591,7 @@ export default function CheckoutPage() {
                     </p>
                   </div>
                 </div>
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-blue sm:mt-0 dark:text-cyan-400" />
+                <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-brand-blue sm:mt-0 dark:text-cyan-400" />
               </div>
             </div>
 
@@ -603,12 +603,12 @@ export default function CheckoutPage() {
             >
               {placeOrderMutation.isPending ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <CircleNotchIcon className="h-4 w-4 animate-spin" />
                   <span>Placing Order...</span>
                 </>
               ) : isValidating || isValidationFetching ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <CircleNotchIcon className="h-4 w-4 animate-spin" />
                   <span>Verifying Live Inventory...</span>
                 </>
               ) : isValidationUnavailable ? (
@@ -619,7 +619,7 @@ export default function CheckoutPage() {
                 <span>Waiting for Inventory Verification...</span>
               ) : (
                 <>
-                  <Lock className="h-4 w-4" />
+                  <LockIcon className="h-4 w-4" />
                   <span>Place Order (₹{total.toLocaleString("en-IN")})</span>
                 </>
               )}
@@ -720,7 +720,7 @@ export default function CheckoutPage() {
           {/* Security Information */}
           <div className="space-y-1 rounded-xl border border-slate-100 bg-slate-50 p-3 text-[11px] text-slate-500 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
             <div className="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-cyan-accent dark:text-cyan-400" />
+              <ShieldCheckIcon className="h-4 w-4 shrink-0 text-cyan-accent dark:text-cyan-400" />
               <span>Live Inventory Verification</span>
             </div>
 

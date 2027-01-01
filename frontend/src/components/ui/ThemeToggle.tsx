@@ -2,7 +2,12 @@
 
 import { useEffect, useState, useRef } from "react";
 import { useTheme } from "next-themes";
-import { Sun, Moon, Laptop, Check } from "lucide-react";
+import {
+  CheckIcon,
+  LaptopIcon,
+  MoonIcon,
+  SunIcon,
+} from "@phosphor-icons/react";
 
 export function ThemeToggle() {
   const { theme, resolvedTheme, setTheme } = useTheme();
@@ -49,9 +54,9 @@ export function ThemeToggle() {
   }
 
   const themes = [
-    { key: "light", label: "Light", icon: Sun },
-    { key: "dark", label: "Dark", icon: Moon },
-    { key: "system", label: "System", icon: Laptop },
+    { key: "light", label: "Light", icon: SunIcon },
+    { key: "dark", label: "Dark", icon: MoonIcon },
+    { key: "system", label: "System", icon: LaptopIcon },
   ] as const;
 
   const activeTheme = themes.find((item) => item.key === theme);
@@ -59,9 +64,9 @@ export function ThemeToggle() {
   const ActiveIcon =
     theme === "system"
       ? resolvedTheme === "dark"
-        ? Moon
-        : Sun
-      : activeTheme?.icon || Laptop;
+        ? MoonIcon
+        : SunIcon
+      : activeTheme?.icon || LaptopIcon;
 
   return (
     <div className="relative inline-block" ref={dropdownRef}>
@@ -114,7 +119,7 @@ export function ThemeToggle() {
                   </div>
 
                   {isActive && (
-                    <Check className="h-3.5 w-3.5 text-brand-blue dark:text-cyan-400" />
+                    <CheckIcon className="h-3.5 w-3.5 text-brand-blue dark:text-cyan-400" />
                   )}
                 </button>
               );

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { ProductForm } from "../components/ProductForm";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeftIcon } from "@phosphor-icons/react";
 
 interface CreateProductPayload {
   name: string;
@@ -48,7 +48,7 @@ export default function NewProductPage() {
           className="rounded-xl border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50 hover:text-brand-blue shrink-0 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-cyan-400"
           aria-label="Back to products list"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeftIcon className="h-4 w-4" />
         </Link>
         <div className="min-w-0">
           <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight text-brand-charcoal dark:text-white truncate">

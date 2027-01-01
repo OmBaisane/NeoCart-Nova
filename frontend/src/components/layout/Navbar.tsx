@@ -10,21 +10,21 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { Logo } from "@/components/layout/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import {
-  Search,
-  ShoppingCart,
-  User as UserIcon,
-  LogOut,
-  ShieldCheck,
-  Package,
-  Menu,
-  X,
-  ChevronDown,
-  Loader2,
-  ArrowRight,
-  Layers,
-  Heart,
-  ArrowLeftRight,
-} from "lucide-react";
+  ArrowRightIcon,
+  ArrowsLeftRightIcon,
+  CaretDownIcon,
+  CircleNotchIcon,
+  HeartIcon,
+  ListIcon,
+  MagnifyingGlassIcon,
+  PackageIcon,
+  ShieldCheckIcon,
+  ShoppingCartIcon,
+  SignOutIcon,
+  StackIcon,
+  UserIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 
 interface CategoryItem {
   _id: string;
@@ -265,7 +265,7 @@ export const Navbar = () => {
                   className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                 >
                   <span>Categories</span>
-                  <ChevronDown className="h-3 w-3 text-slate-400" />
+                  <CaretDownIcon className="h-3 w-3 text-slate-400" />
                 </button>
 
                 {categoryMenuOpen && (
@@ -277,7 +277,7 @@ export const Navbar = () => {
                         onClick={() => setCategoryMenuOpen(false)}
                         className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50 hover:text-brand-blue dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-cyan-400"
                       >
-                        <Layers className="h-3.5 w-3.5 text-slate-400" />
+                        <StackIcon className="h-3.5 w-3.5 text-slate-400" />
                         <span>{cat.name}</span>
                       </Link>
                     ))}
@@ -288,7 +288,7 @@ export const Navbar = () => {
           </nav>
         </div>
 
-        {/* Desktop Search */}
+        {/* Desktop MagnifyingGlassIcon */}
         <div
           ref={searchContainerRef}
           className="relative mx-6 hidden max-w-md flex-1 sm:max-w-sm md:block"
@@ -296,8 +296,8 @@ export const Navbar = () => {
           <form role="search" onSubmit={handleSearchSubmit}>
             <input
               type="text"
-              aria-label="Search products"
-              placeholder="Search keyboards, audio, gear..."
+              aria-label="MagnifyingGlassIcon products"
+              placeholder="MagnifyingGlassIcon keyboards, audio, gear..."
               value={searchQuery}
               onFocus={() => setIsSearchFocused(true)}
               onChange={(e) => {
@@ -307,20 +307,20 @@ export const Navbar = () => {
               className="w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2 pl-9 pr-9 text-xs text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-blue focus:bg-white focus:ring-2 focus:ring-brand-blue/10 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-cyan-500 dark:focus:bg-slate-900"
             />
 
-            <Search
+            <MagnifyingGlassIcon
               aria-hidden="true"
               className="absolute left-3 top-2.5 h-4 w-4 text-slate-400 dark:text-slate-500"
             />
 
             {isSearching && (
-              <Loader2
+              <CircleNotchIcon
                 aria-hidden="true"
                 className="absolute right-3 top-2.5 h-4 w-4 animate-spin text-brand-blue dark:text-cyan-400"
               />
             )}
           </form>
 
-          {/* Search Suggestions */}
+          {/* MagnifyingGlassIcon Suggestions */}
           {isSearchFocused && debouncedSearch.length >= 2 && (
             <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition-all dark:border-slate-800 dark:bg-slate-900">
               {suggestions.length > 0 ? (
@@ -389,7 +389,7 @@ export const Navbar = () => {
                       <span>
                         View all results for &quot;{debouncedSearch}&quot;
                       </span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <ArrowRightIcon className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </div>
@@ -414,7 +414,7 @@ export const Navbar = () => {
             className="relative hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 md:flex dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
             aria-label={`Compare products${compareCount > 0 ? `, ${compareCount} selected` : ""}`}
           >
-            <ArrowLeftRight aria-hidden="true" className="h-4 w-4" />
+            <ArrowsLeftRightIcon aria-hidden="true" className="h-4 w-4" />
 
             {compareCount > 0 && (
               <span
@@ -432,7 +432,7 @@ export const Navbar = () => {
             className="relative hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 sm:flex dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
             aria-label={`Wishlist${wishlistItemCount > 0 ? `, ${wishlistItemCount} items` : ""}`}
           >
-            <Heart aria-hidden="true" className="h-4 w-4" />
+            <HeartIcon aria-hidden="true" className="h-4 w-4" />
 
             {wishlistItemCount > 0 && (
               <span
@@ -450,7 +450,7 @@ export const Navbar = () => {
             className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
             aria-label={`Shopping cart${cartItemCount > 0 ? `, ${cartItemCount} items` : ""}`}
           >
-            <ShoppingCart aria-hidden="true" className="h-4 w-4" />
+            <ShoppingCartIcon aria-hidden="true" className="h-4 w-4" />
 
             {cartItemCount > 0 && (
               <span
@@ -483,7 +483,7 @@ export const Navbar = () => {
                   {user.name}
                 </span>
 
-                <ChevronDown
+                <CaretDownIcon
                   aria-hidden="true"
                   className="hidden h-3 w-3 text-slate-400 sm:block dark:text-slate-500"
                 />
@@ -509,7 +509,10 @@ export const Navbar = () => {
                       onClick={() => setUserDropdownOpen(false)}
                       className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-brand-blue transition hover:bg-blue-50 dark:text-cyan-400 dark:hover:bg-slate-800"
                     >
-                      <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5" />
+                      <ShieldCheckIcon
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5"
+                      />
                       <span>Admin Control</span>
                     </Link>
                   )}
@@ -519,7 +522,7 @@ export const Navbar = () => {
                     onClick={() => setUserDropdownOpen(false)}
                     className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800"
                   >
-                    <Package
+                    <PackageIcon
                       aria-hidden="true"
                       className="h-3.5 w-3.5 text-slate-400"
                     />
@@ -543,7 +546,7 @@ export const Navbar = () => {
                     onClick={handleLogout}
                     className="flex w-full items-center gap-2 px-4 py-2 text-left text-xs font-semibold text-rose-600 transition hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40"
                   >
-                    <LogOut aria-hidden="true" className="h-3.5 w-3.5" />
+                    <SignOutIcon aria-hidden="true" className="h-3.5 w-3.5" />
                     <span>Sign Out</span>
                   </button>
                 </div>
@@ -559,7 +562,7 @@ export const Navbar = () => {
             </Link>
           )}
 
-          {/* Mobile Menu Trigger */}
+          {/* Mobile ListIcon Trigger */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -571,9 +574,9 @@ export const Navbar = () => {
             aria-controls="mobile-navigation"
           >
             {mobileMenuOpen ? (
-              <X aria-hidden="true" className="h-5 w-5" />
+              <XIcon aria-hidden="true" className="h-5 w-5" />
             ) : (
-              <Menu aria-hidden="true" className="h-5 w-5" />
+              <ListIcon aria-hidden="true" className="h-5 w-5" />
             )}
           </button>
         </div>
@@ -589,14 +592,14 @@ export const Navbar = () => {
           >
             <input
               type="text"
-              aria-label="Search catalog"
-              placeholder="Search catalog..."
+              aria-label="MagnifyingGlassIcon catalog"
+              placeholder="MagnifyingGlassIcon catalog..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-4 text-xs text-slate-900 outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
             />
 
-            <Search
+            <MagnifyingGlassIcon
               aria-hidden="true"
               className="absolute left-3 top-2.5 h-4 w-4 text-slate-400"
             />
@@ -621,7 +624,7 @@ export const Navbar = () => {
               className="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               <span className="flex items-center gap-2">
-                <ArrowLeftRight
+                <ArrowsLeftRightIcon
                   aria-hidden="true"
                   className="h-4 w-4 text-slate-500"
                 />
@@ -644,7 +647,10 @@ export const Navbar = () => {
               className="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               <span className="flex items-center gap-2">
-                <Heart aria-hidden="true" className="h-4 w-4 text-slate-500" />
+                <HeartIcon
+                  aria-hidden="true"
+                  className="h-4 w-4 text-slate-500"
+                />
                 Wishlist
               </span>
 

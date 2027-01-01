@@ -4,7 +4,12 @@ import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChevronRight, Loader2, AlertCircle, ArrowLeft } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  CaretRightIcon,
+  CircleNotchIcon,
+  WarningCircleIcon,
+} from "@phosphor-icons/react";
 
 import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
@@ -430,7 +435,7 @@ export default function ProductDetailsPage({ params }: ProductPageProps) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="flex items-center gap-3 text-muted-foreground">
-          <Loader2 className="h-6 w-6 animate-spin" />
+          <CircleNotchIcon className="h-6 w-6 animate-spin" />
           Loading product...
         </div>
       </div>
@@ -441,7 +446,7 @@ export default function ProductDetailsPage({ params }: ProductPageProps) {
   if (isProductError || !product) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
-        <AlertCircle className="h-12 w-12 text-destructive" />
+        <WarningCircleIcon className="h-12 w-12 text-destructive" />
 
         <h1 className="mt-4 text-2xl font-bold">Product Not Found</h1>
 
@@ -461,7 +466,7 @@ export default function ProductDetailsPage({ params }: ProductPageProps) {
           href="/products"
           className="mt-3 inline-flex items-center gap-2 text-sm text-primary hover:underline"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeftIcon className="h-4 w-4" />
           Back to Products
         </Link>
       </div>
@@ -479,7 +484,7 @@ export default function ProductDetailsPage({ params }: ProductPageProps) {
           Home
         </Link>
 
-        <ChevronRight className="h-4 w-4" />
+        <CaretRightIcon className="h-4 w-4" />
 
         <Link href="/products" className="transition hover:text-primary">
           Products
@@ -487,12 +492,12 @@ export default function ProductDetailsPage({ params }: ProductPageProps) {
 
         {product.category?.name && (
           <>
-            <ChevronRight className="h-4 w-4" />
+            <CaretRightIcon className="h-4 w-4" />
             <span>{product.category.name}</span>
           </>
         )}
 
-        <ChevronRight className="h-4 w-4" />
+        <CaretRightIcon className="h-4 w-4" />
 
         <span className="max-w-45 truncate text-foreground">
           {product.name}

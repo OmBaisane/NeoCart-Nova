@@ -7,15 +7,15 @@ import { ProductCard, ProductItem } from "@/components/ui/ProductCard";
 import { ProductGridSkeleton } from "@/components/ui/Skeletons";
 import { RecentlyViewedSection } from "@/components/ui/RecentlyViewed";
 import {
-  ArrowRight,
-  ShieldCheck,
-  Truck,
-  RotateCcw,
-  Sparkles,
-  Layers,
-  Loader2,
-  CheckCircle2,
-} from "lucide-react";
+  ArrowCounterClockwiseIcon,
+  ArrowRightIcon,
+  CheckCircleIcon,
+  CircleNotchIcon,
+  ShieldCheckIcon,
+  SparkleIcon,
+  StackIcon,
+  TruckIcon,
+} from "@phosphor-icons/react";
 
 interface CategoryItem {
   _id: string;
@@ -54,7 +54,7 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-7xl w-full text-center py-8">
           <div className="max-w-3xl mx-auto space-y-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-slate-900/90 px-3.5 py-1.5 text-xs font-semibold text-cyan-400 shadow-sm">
-              <Sparkles className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
+              <SparkleIcon className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
               <span>Next-Gen Full-Stack E-Commerce</span>
             </div>
 
@@ -76,7 +76,7 @@ export default function HomePage() {
                 className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-500 active:scale-[0.98]"
               >
                 <span>Browse Catalog</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRightIcon className="h-4 w-4" />
               </Link>
 
               <Link
@@ -89,15 +89,16 @@ export default function HomePage() {
 
             <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Live Stock
-                Sync
+                <CheckCircleIcon className="h-4 w-4 text-emerald-400" /> Live
+                Stock Sync
               </span>
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Secure COD
+                <CheckCircleIcon className="h-4 w-4 text-emerald-400" /> Secure
+                COD
               </span>
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Verified
-                Reviews
+                <CheckCircleIcon className="h-4 w-4 text-emerald-400" />{" "}
+                Verified Reviews
               </span>
             </div>
           </div>
@@ -109,7 +110,7 @@ export default function HomePage() {
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           <div className="flex items-center gap-3.5 sm:gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-cyan-400">
-              <Truck className="h-5 w-5" />
+              <TruckIcon className="h-5 w-5" />
             </div>
             <div>
               <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
@@ -123,7 +124,7 @@ export default function HomePage() {
 
           <div className="flex items-center gap-3.5 sm:gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-cyan-600 dark:bg-cyan-950/60 dark:text-cyan-400">
-              <ShieldCheck className="h-5 w-5" />
+              <ShieldCheckIcon className="h-5 w-5" />
             </div>
             <div>
               <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
@@ -137,7 +138,7 @@ export default function HomePage() {
 
           <div className="flex items-center gap-3.5 sm:gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
-              <RotateCcw className="h-5 w-5" />
+              <ArrowCounterClockwiseIcon className="h-5 w-5" />
             </div>
             <div>
               <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
@@ -151,7 +152,7 @@ export default function HomePage() {
 
           <div className="flex items-center gap-3.5 sm:gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400">
-              <Sparkles className="h-5 w-5" />
+              <SparkleIcon className="h-5 w-5" />
             </div>
             <div>
               <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
@@ -181,13 +182,13 @@ export default function HomePage() {
             className="flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline dark:text-cyan-400"
           >
             <span>All Categories</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRightIcon className="h-3.5 w-3.5" />
           </Link>
         </div>
 
         {isCategoriesLoading ? (
           <div className="flex justify-center py-8 sm:py-10">
-            <Loader2 className="h-6 w-6 animate-spin text-blue-600 dark:text-cyan-400" />
+            <CircleNotchIcon className="h-6 w-6 animate-spin text-blue-600 dark:text-cyan-400" />
           </div>
         ) : categoriesData && categoriesData.length > 0 ? (
           <div className="mt-4 sm:mt-6 flex flex-wrap gap-2 sm:gap-3">
@@ -197,7 +198,7 @@ export default function HomePage() {
                 href={`/products?category=${cat.slug}`}
                 className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs font-semibold text-slate-700 shadow-2xs transition hover:border-blue-600 hover:text-blue-600 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-cyan-500 dark:hover:text-cyan-400"
               >
-                <Layers className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500 shrink-0" />
+                <StackIcon className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500 shrink-0" />
                 <span>{cat.name}</span>
               </Link>
             ))}
@@ -225,7 +226,7 @@ export default function HomePage() {
             className="flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline dark:text-cyan-400"
           >
             <span>View All</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRightIcon className="h-3.5 w-3.5" />
           </Link>
         </div>
 
@@ -241,7 +242,7 @@ export default function HomePage() {
           </div>
         ) : (
           <div className="mt-6 sm:mt-8 rounded-2xl border border-dashed border-slate-200 bg-white p-8 sm:p-12 text-center dark:border-slate-800 dark:bg-slate-900">
-            <Layers className="mx-auto h-8 w-8 text-slate-300 dark:text-slate-600" />
+            <StackIcon className="mx-auto h-8 w-8 text-slate-300 dark:text-slate-600" />
             <h3 className="mt-3 text-sm font-bold text-slate-900 dark:text-white">
               No featured products yet
             </h3>

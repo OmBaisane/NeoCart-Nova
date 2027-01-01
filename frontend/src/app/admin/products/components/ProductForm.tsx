@@ -4,7 +4,12 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import { Save, AlertCircle, Loader2, Sparkles } from "lucide-react";
+import {
+  CircleNotchIcon,
+  FloppyDiskIcon,
+  SparkleIcon,
+  WarningCircleIcon,
+} from "@phosphor-icons/react";
 
 interface CategoryItem {
   _id: string;
@@ -162,7 +167,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
         <div className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs font-semibold text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300">
-          <AlertCircle className="h-4 w-4 shrink-0" />
+          <WarningCircleIcon className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
@@ -373,7 +378,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({
                 />
                 <div>
                   <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1">
-                    <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                    <SparkleIcon className="h-3.5 w-3.5 text-amber-500" />
                     <span>Featured Product</span>
                   </span>
                   <span className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
@@ -393,12 +398,12 @@ export const ProductForm: React.FC<ProductFormProps> = ({
             >
               {isSubmitting ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <CircleNotchIcon className="h-4 w-4 animate-spin" />
                   <span>Saving Product...</span>
                 </>
               ) : (
                 <>
-                  <Save className="h-4 w-4" />
+                  <FloppyDiskIcon className="h-4 w-4" />
                   <span>
                     {isEditing ? "Update Product" : "Publish to Catalog"}
                   </span>

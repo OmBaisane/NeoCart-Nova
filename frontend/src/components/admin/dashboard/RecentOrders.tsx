@@ -1,4 +1,4 @@
-import { ShoppingBag } from "lucide-react";
+import { ShoppingBagIcon } from "@phosphor-icons/react/ssr";
 import type { RecentOrder } from "./types";
 import { formatCurrency, statusStyles } from "./utils";
 
@@ -11,7 +11,7 @@ export default function RecentOrders({ orders }: RecentOrdersProps) {
     <section className="rounded-2xl border border-white/10 bg-white/3 p-5">
       <div className="mb-5 flex items-center gap-3">
         <div className="rounded-xl bg-blue-500/10 p-2 text-blue-400">
-          <ShoppingBag size={19} />
+          <ShoppingBagIcon size={19} />
         </div>
         <div>
           <h3 className="font-semibold text-white">Recent Orders</h3>

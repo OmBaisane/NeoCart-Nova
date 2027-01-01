@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Compass, ArrowRight } from "lucide-react";
+import { ArrowRightIcon, CompassIcon } from "@phosphor-icons/react/ssr";
 
 export default function NotFound() {
   return (
     <main className="flex min-h-[70vh] flex-col items-center justify-center px-4 py-16 text-center sm:px-6">
       <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-brand-blue shadow-inner dark:bg-blue-950/50 dark:text-cyan-400">
-        <Compass className="h-8 w-8" />
+        <CompassIcon className="h-8 w-8" />
       </div>
 
       <span className="mt-4 font-mono text-xs font-bold uppercase tracking-widest text-brand-blue dark:text-cyan-400">
@@ -27,7 +27,7 @@ export default function NotFound() {
           className="inline-flex items-center gap-2 rounded-xl bg-brand-blue px-6 py-3 text-xs font-bold text-white shadow-md shadow-blue-500/20 transition hover:bg-blue-600 active:scale-[0.98] dark:bg-blue-600 dark:hover:bg-blue-500"
         >
           <span>Back to Catalog</span>
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRightIcon className="h-4 w-4" />
         </Link>
       </div>
     </main>

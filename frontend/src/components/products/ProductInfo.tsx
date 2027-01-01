@@ -1,4 +1,4 @@
-import { CheckCircle, Star, XCircle } from "lucide-react";
+import { CheckCircleIcon, StarIcon, XCircleIcon } from "@phosphor-icons/react/ssr";
 import { ProductItem } from "@/components/ui/ProductCard";
 
 interface ProductInfoProps {
@@ -24,12 +24,12 @@ export default function ProductInfo({ product }: ProductInfoProps) {
 
         {product.stock > 0 ? (
           <span className="flex items-center gap-1 text-xs font-medium text-green-600">
-            <CheckCircle className="h-3.5 w-3.5" />
+            <CheckCircleIcon className="h-3.5 w-3.5" />
             In Stock
           </span>
         ) : (
           <span className="flex items-center gap-1 text-xs font-medium text-destructive">
-            <XCircle className="h-3.5 w-3.5" />
+            <XCircleIcon className="h-3.5 w-3.5" />
             Out of Stock
           </span>
         )}
@@ -42,7 +42,7 @@ export default function ProductInfo({ product }: ProductInfoProps) {
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-1">
           {Array.from({ length: 5 }).map((_, index) => (
-            <Star
+            <StarIcon
               key={index}
               className={`h-4 w-4 ${
                 index < Math.round(product.rating || 0)

@@ -1,4 +1,4 @@
-import { AlertTriangle, PackageX } from "lucide-react";
+import { WarningIcon, PackageIcon } from "@phosphor-icons/react/ssr";
 
 interface InventoryAlertsProps {
   lowStockProducts: number;
@@ -13,7 +13,7 @@ export default function InventoryAlerts({
     <section className="grid gap-4 sm:grid-cols-2">
       <div className="flex items-center gap-4 rounded-2xl border border-amber-500/20 bg-amber-500/5 p-5">
         <div className="rounded-xl bg-amber-500/10 p-3 text-amber-400">
-          <AlertTriangle size={21} />
+          <WarningIcon size={21} />
         </div>
         <div>
           <p className="text-sm text-gray-400">Low Stock Products</p>
@@ -25,7 +25,7 @@ export default function InventoryAlerts({
 
       <div className="flex items-center gap-4 rounded-2xl border border-red-500/20 bg-red-500/5 p-5">
         <div className="rounded-xl bg-red-500/10 p-3 text-red-400">
-          <PackageX size={21} />
+          <PackageIcon size={21} />
         </div>
         <div>
           <p className="text-sm text-gray-400">Out of Stock Products</p>

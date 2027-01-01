@@ -5,16 +5,16 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import {
-  Layers,
-  Plus,
-  Trash2,
-  Edit3,
-  Loader2,
-  AlertCircle,
-  X,
-  Eye,
-  EyeOff,
-} from "lucide-react";
+  CircleNotchIcon,
+  EyeIcon,
+  EyeSlashIcon,
+  PencilLineIcon,
+  PlusIcon,
+  StackIcon,
+  TrashIcon,
+  WarningCircleIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 
 interface CategoryItem {
   _id: string;
@@ -177,7 +177,7 @@ export default function AdminCategoriesPage() {
   if (isAuthLoading || isLoading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
+        <CircleNotchIcon className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
       </div>
     );
   }
@@ -203,7 +203,7 @@ export default function AdminCategoriesPage() {
           onClick={openCreateModal}
           className="flex items-center justify-center gap-1.5 rounded-xl bg-brand-blue px-4 py-2 text-xs font-bold text-white shadow-md transition hover:bg-blue-600 dark:bg-blue-600"
         >
-          <Plus className="h-4 w-4" />
+          <PlusIcon className="h-4 w-4" />
           Add New Category
         </button>
       </div>
@@ -213,21 +213,21 @@ export default function AdminCategoriesPage() {
           role="alert"
           className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <WarningCircleIcon className="mt-0.5 h-4 w-4 shrink-0" />
           <span className="flex-1">{deleteError}</span>
           <button
             type="button"
             onClick={() => setDeleteError(null)}
             aria-label="Dismiss error"
           >
-            <X className="h-4 w-4" />
+            <XIcon className="h-4 w-4" />
           </button>
         </div>
       )}
 
       {isError ? (
         <div className="rounded-2xl border border-rose-200 bg-white p-8 text-center dark:border-rose-900 dark:bg-slate-900">
-          <AlertCircle className="mx-auto mb-3 h-8 w-8 text-rose-500" />
+          <WarningCircleIcon className="mx-auto mb-3 h-8 w-8 text-rose-500" />
           <p className="text-sm font-semibold text-slate-800 dark:text-white">
             {getErrorMessage(error as ApiError, "Failed to load categories.")}
           </p>
@@ -241,7 +241,7 @@ export default function AdminCategoriesPage() {
         </div>
       ) : categories.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <Layers className="mx-auto mb-2 h-10 w-10 text-slate-300" />
+          <StackIcon className="mx-auto mb-2 h-10 w-10 text-slate-300" />
           <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
             No categories configured yet.
           </p>
@@ -284,7 +284,7 @@ export default function AdminCategoriesPage() {
                     >
                       <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">
                         <div className="flex items-center gap-2">
-                          <Layers className="h-4 w-4 shrink-0 text-brand-blue dark:text-cyan-400" />
+                          <StackIcon className="h-4 w-4 shrink-0 text-brand-blue dark:text-cyan-400" />
                           <span>{category.name}</span>
                         </div>
                       </td>
@@ -319,11 +319,11 @@ export default function AdminCategoriesPage() {
                           className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:underline disabled:cursor-not-allowed disabled:opacity-50 dark:text-slate-300"
                         >
                           {isToggling ? (
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            <CircleNotchIcon className="h-3.5 w-3.5 animate-spin" />
                           ) : category.isActive ? (
-                            <EyeOff className="h-3.5 w-3.5" />
+                            <EyeSlashIcon className="h-3.5 w-3.5" />
                           ) : (
-                            <Eye className="h-3.5 w-3.5" />
+                            <EyeIcon className="h-3.5 w-3.5" />
                           )}
                           {category.isActive ? "Hide" : "Activate"}
                         </button>
@@ -336,7 +336,7 @@ export default function AdminCategoriesPage() {
                           }
                           className="inline-flex items-center gap-1 font-semibold text-brand-blue hover:underline disabled:opacity-50 dark:text-cyan-400"
                         >
-                          <Edit3 className="h-3.5 w-3.5" />
+                          <PencilLineIcon className="h-3.5 w-3.5" />
                           Edit
                         </button>
 
@@ -349,9 +349,9 @@ export default function AdminCategoriesPage() {
                           className="inline-flex items-center gap-1 font-semibold text-rose-600 hover:underline disabled:opacity-50 dark:text-rose-400"
                         >
                           {isDeleting ? (
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            <CircleNotchIcon className="h-3.5 w-3.5 animate-spin" />
                           ) : (
-                            <Trash2 className="h-3.5 w-3.5" />
+                            <TrashIcon className="h-3.5 w-3.5" />
                           )}
                           Delete
                         </button>
@@ -386,7 +386,7 @@ export default function AdminCategoriesPage() {
                 aria-label="Close"
                 className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
               >
-                <X className="h-5 w-5" />
+                <XIcon className="h-5 w-5" />
               </button>
             </div>
 
@@ -395,7 +395,7 @@ export default function AdminCategoriesPage() {
                 role="alert"
                 className="flex items-start gap-2 rounded-xl bg-rose-50 p-3 text-xs text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
               >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <WarningCircleIcon className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{formError}</span>
               </div>
             )}
@@ -484,7 +484,7 @@ export default function AdminCategoriesPage() {
                   className="flex items-center gap-1.5 rounded-xl bg-brand-blue px-5 py-2 text-xs font-bold text-white shadow-md transition hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-blue-600"
                 >
                   {saveCategoryMutation.isPending && (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <CircleNotchIcon className="h-3.5 w-3.5 animate-spin" />
                   )}
 
                   {editingId ? "Update Category" : "Save Category"}

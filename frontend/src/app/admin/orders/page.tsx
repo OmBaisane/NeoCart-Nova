@@ -5,13 +5,13 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import {
-  Loader2,
-  Package,
-  Download,
-  Search,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+  CaretLeftIcon,
+  CaretRightIcon,
+  CircleNotchIcon,
+  DownloadSimpleIcon,
+  MagnifyingGlassIcon,
+  PackageIcon,
+} from "@phosphor-icons/react";
 
 const PAGE_SIZE = 20;
 
@@ -153,7 +153,7 @@ export default function AdminOrdersPage() {
   if (isAuthLoading || isLoading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
+        <CircleNotchIcon className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
       </div>
     );
   }
@@ -215,10 +215,10 @@ export default function AdminOrdersPage() {
                 htmlFor="order-search"
                 className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400"
               >
-                Search Orders
+                MagnifyingGlassIcon Orders
               </label>
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <MagnifyingGlassIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
                   id="order-search"
                   type="search"
@@ -276,9 +276,9 @@ export default function AdminOrdersPage() {
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-blue px-4 py-2.5 text-xs font-bold text-white transition hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-blue-600 dark:hover:bg-blue-500"
           >
             {isExporting ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <CircleNotchIcon className="h-4 w-4 animate-spin" />
             ) : (
-              <Download className="h-4 w-4" />
+              <DownloadSimpleIcon className="h-4 w-4" />
             )}
             {isExporting ? "Exporting..." : "Export CSV"}
           </button>
@@ -318,7 +318,7 @@ export default function AdminOrdersPage() {
         </div>
       ) : orders.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <Package className="mx-auto mb-2 h-10 w-10 text-slate-300" />
+          <PackageIcon className="mx-auto mb-2 h-10 w-10 text-slate-300" />
           <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
             No orders found.
           </p>
@@ -494,7 +494,7 @@ export default function AdminOrdersPage() {
             </span>{" "}
             orders
             {isFetching && (
-              <Loader2 className="ml-2 inline h-3 w-3 animate-spin" />
+              <CircleNotchIcon className="ml-2 inline h-3 w-3 animate-spin" />
             )}
           </p>
 
@@ -505,7 +505,7 @@ export default function AdminOrdersPage() {
               disabled={page <= 1 || isFetching}
               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <CaretLeftIcon className="h-4 w-4" />
               Previous
             </button>
 
@@ -522,7 +522,7 @@ export default function AdminOrdersPage() {
               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               Next
-              <ChevronRight className="h-4 w-4" />
+              <CaretRightIcon className="h-4 w-4" />
             </button>
           </div>
         </div>

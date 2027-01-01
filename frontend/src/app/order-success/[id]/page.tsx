@@ -6,16 +6,16 @@ import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import {
-  CheckCircle2,
-  Package,
-  Truck,
-  ArrowRight,
-  MapPin,
-  Clock,
-  Loader2,
-  AlertCircle,
-  Copy,
-} from "lucide-react";
+  ArrowRightIcon,
+  CheckCircleIcon,
+  CircleNotchIcon,
+  ClockIcon,
+  CopyIcon,
+  MapPinIcon,
+  PackageIcon,
+  TruckIcon,
+  WarningCircleIcon,
+} from "@phosphor-icons/react";
 
 interface OrderDetail {
   _id: string;
@@ -79,7 +79,7 @@ export default function OrderSuccessPage({
   if (isLoading || (isFetching && !order)) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
+        <CircleNotchIcon className="h-8 w-8 animate-spin text-brand-blue dark:text-cyan-400" />
       </div>
     );
   }
@@ -87,7 +87,7 @@ export default function OrderSuccessPage({
   if (isError || !order) {
     return (
       <main className="mx-auto max-w-7xl px-4 py-20 text-center">
-        <AlertCircle className="mx-auto h-12 w-12 text-rose-500" />
+        <WarningCircleIcon className="mx-auto h-12 w-12 text-rose-500" />
         <h1 className="mt-4 text-xl font-bold text-brand-charcoal dark:text-white">
           Order Summary Unavailable
         </h1>
@@ -109,7 +109,7 @@ export default function OrderSuccessPage({
       {/* Success Celebration Card */}
       <section className="rounded-3xl border border-slate-200 bg-white p-5 text-center shadow-xs sm:p-12 dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
-          <CheckCircle2 className="h-8 w-8 sm:h-10 sm:w-10" />
+          <CheckCircleIcon className="h-8 w-8 sm:h-10 sm:w-10" />
         </div>
 
         <span className="mt-3 sm:mt-4 inline-block rounded-full bg-blue-50 px-3 py-1 text-[11px] sm:text-xs font-bold text-brand-blue uppercase tracking-wider dark:bg-blue-950/60 dark:text-cyan-400">
@@ -127,7 +127,7 @@ export default function OrderSuccessPage({
         {/* Tracking Pill */}
         <div className="mx-auto mt-5 sm:mt-6 flex flex-wrap max-w-md items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 py-2.5 px-3.5 sm:px-4 text-xs dark:border-slate-800 dark:bg-slate-800/60">
           <div className="flex items-center gap-2 truncate">
-            <Package className="h-4 w-4 shrink-0 text-brand-blue dark:text-cyan-400" />
+            <PackageIcon className="h-4 w-4 shrink-0 text-brand-blue dark:text-cyan-400" />
             <span className="font-semibold text-slate-600 dark:text-slate-400">
               Tracking:
             </span>
@@ -139,14 +139,14 @@ export default function OrderSuccessPage({
             onClick={copyTracking}
             className="flex items-center gap-1 font-semibold text-brand-blue hover:underline shrink-0 dark:text-cyan-400"
           >
-            <Copy className="h-3.5 w-3.5" />
-            <span>{copied ? "Copied!" : "Copy"}</span>
+            <CopyIcon className="h-3.5 w-3.5" />
+            <span>{copied ? "Copied!" : "CopyIcon"}</span>
           </button>
         </div>
 
         {/* COD Reminder */}
         <div className="mx-auto mt-3.5 sm:mt-4 max-w-md rounded-xl bg-amber-50/80 dark:bg-amber-950/40 p-3 text-left text-xs text-amber-800 dark:text-amber-300 border border-amber-200/50 dark:border-amber-900/50 flex items-start sm:items-center gap-2">
-          <Truck className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5 sm:mt-0" />
+          <TruckIcon className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5 sm:mt-0" />
           <span className="text-[11px] sm:text-xs leading-tight">
             Payment Method: <strong>Cash on Delivery (COD)</strong>. Please keep
             ₹{order.total.toLocaleString("en-IN")} ready upon arrival.
@@ -160,7 +160,7 @@ export default function OrderSuccessPage({
             className="flex items-center justify-center gap-2 rounded-xl bg-brand-blue px-6 py-2.5 sm:py-3 text-xs font-bold text-white shadow-md shadow-blue-500/20 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-500"
           >
             <span>Track in My Orders</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRightIcon className="h-4 w-4" />
           </Link>
           <Link
             href="/products"
@@ -176,7 +176,7 @@ export default function OrderSuccessPage({
         {/* Shipping Address */}
         <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-            <MapPin className="h-4 w-4 text-brand-blue dark:text-cyan-400 shrink-0" />
+            <MapPinIcon className="h-4 w-4 text-brand-blue dark:text-cyan-400 shrink-0" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-white">
               Delivery Address
             </h3>
@@ -199,7 +199,7 @@ export default function OrderSuccessPage({
         {/* Invoice Summary */}
         <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-            <Clock className="h-4 w-4 text-brand-blue dark:text-cyan-400 shrink-0" />
+            <ClockIcon className="h-4 w-4 text-brand-blue dark:text-cyan-400 shrink-0" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-white">
               Order Receipt
             </h3>

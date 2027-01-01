@@ -5,14 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  Star,
-  ShoppingCart,
-  Heart,
-  Loader2,
-  GitCompareArrows,
-  CheckCircle,
-  AlertCircle,
-} from "lucide-react";
+  CheckCircleIcon,
+  CircleNotchIcon,
+  GitDiffIcon,
+  HeartIcon,
+  ShoppingCartIcon,
+  StarIcon,
+  WarningCircleIcon,
+} from "@phosphor-icons/react";
 
 import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
@@ -225,9 +225,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         aria-pressed={isInWishlist}
       >
         {toggleWishlistMutation.isPending ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
+          <CircleNotchIcon className="h-4 w-4 animate-spin" />
         ) : (
-          <Heart className={`h-4 w-4 ${isInWishlist ? "fill-current" : ""}`} />
+          <HeartIcon
+            className={`h-4 w-4 ${isInWishlist ? "fill-current" : ""}`}
+          />
         )}
       </button>
 
@@ -276,7 +278,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         <div className="mt-2 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
           <div className="flex items-center text-amber-500">
-            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+            <StarIcon className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
             <span className="ml-1 font-semibold text-slate-700 dark:text-slate-300">
               {product.rating > 0 ? product.rating.toFixed(1) : "New"}
             </span>
@@ -318,11 +320,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-brand-blue disabled:cursor-not-allowed disabled:opacity-50 dark:bg-blue-600 dark:hover:bg-cyan-600"
         >
           {addToCartMutation.isPending ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <CircleNotchIcon className="h-4 w-4 animate-spin" />
           ) : addToCartMutation.isSuccess ? (
-            <CheckCircle className="h-4 w-4" />
+            <CheckCircleIcon className="h-4 w-4" />
           ) : (
-            <ShoppingCart className="h-4 w-4" />
+            <ShoppingCartIcon className="h-4 w-4" />
           )}
 
           {isOutOfStock
@@ -336,7 +338,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         {addToCartMutation.isError && (
           <p className="mt-2 flex items-start gap-1.5 text-xs text-rose-600 dark:text-rose-400">
-            <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            <WarningCircleIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             Unable to add this product to your cart. Please try again.
           </p>
         )}
@@ -363,7 +365,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               : undefined
           }
         >
-          <GitCompareArrows className="h-4 w-4" />
+          <GitDiffIcon className="h-4 w-4" />
           <span>
             {isInCompare
               ? "Added to Compare"
