@@ -15,6 +15,7 @@ It features separate customer and admin experiences, secure authentication, serv
 ## ✨ Features
 
 ### Customer Storefront
+
 - Responsive storefront and home page.
 - Featured products and categories.
 - Product catalog and detailed product pages.
@@ -23,6 +24,7 @@ It features separate customer and admin experiences, secure authentication, serv
 - Product ratings and reviews.
 
 ### Authentication & Account
+
 - User registration and login.
 - Logout and protected routes.
 - JWT authentication using HttpOnly cookies.
@@ -31,12 +33,14 @@ It features separate customer and admin experiences, secure authentication, serv
 - Role-based admin authorization.
 
 ### Shopping Cart
+
 - Add, update, and remove cart items.
 - Persistent user cart.
 - Server-side cart validation.
 - Stock and current-price validation.
 
 ### Checkout & Order Management
+
 - Cash on Delivery checkout.
 - Server-side price and total calculation.
 - Inventory validation during checkout.
@@ -48,6 +52,7 @@ It features separate customer and admin experiences, secure authentication, serv
 - Order tracking and status updates.
 
 ### Product Reviews
+
 - 1–5 star ratings and written reviews.
 - Review ownership validation.
 - One review per user per product.
@@ -55,6 +60,7 @@ It features separate customer and admin experiences, secure authentication, serv
 - Product rating and review-count recalculation.
 
 ### Admin Portal
+
 - Admin-only dashboard.
 - Product creation and editing.
 - Product activation and deactivation.
@@ -66,18 +72,18 @@ It features separate customer and admin experiences, secure authentication, serv
 
 ## 🛠️ Tech Stack
 
-| Layer | Technologies |
-|---|---|
-| Frontend | Next.js 16.4.3 App Router, React, TypeScript |
-| Styling & UI | Tailwind CSS, shadcn/ui, Lucide React |
-| Data Fetching | TanStack Query, Axios |
-| Backend | Node.js, Express, TypeScript |
-| Database | MongoDB, Mongoose |
-| Validation | Zod |
-| Authentication | JWT, HttpOnly Cookies |
-| Password Security | bcryptjs |
-| Deployment | Vercel, Render |
-| Database Hosting | MongoDB Atlas |
+| Layer             | Technologies                                 |
+| ----------------- | -------------------------------------------- |
+| Frontend          | Next.js 16.4.3 App Router, React, TypeScript |
+| Styling & UI      | Tailwind CSS v4, Lucide React                |
+| Data Fetching     | TanStack Query, Axios                        |
+| Backend           | Node.js, Express, TypeScript                 |
+| Database          | MongoDB, Mongoose                            |
+| Validation        | Zod                                          |
+| Authentication    | JWT, HttpOnly Cookies                        |
+| Password Security | bcryptjs                                     |
+| Deployment        | Vercel, Render                               |
+| Database Hosting  | MongoDB Atlas                                |
 
 ## 🏗️ Architecture
 
@@ -105,29 +111,31 @@ It features separate customer and admin experiences, secure authentication, serv
 NeoCart-Nova/
 ├── frontend/
 │   ├── src/
-│   │   ├── app/
-│   │   ├── components/
-│   │   ├── hooks/
-│   │   ├── lib/
-│   │   └── ...
+│   │   ├── app/              # App Router pages, metadata, sitemap and robots
+│   │   ├── components/       # Storefront, products, admin dashboard and UI
+│   │   ├── context/          # Authentication context
+│   │   ├── hooks/            # Shared React hooks
+│   │   ├── lib/              # API client
+│   │   └── providers/        # Query and theme providers
+│   ├── public/               # Favicon and social preview image
 │   └── package.json
 │
 ├── backend/
 │   ├── src/
-│   │   ├── config/
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── utils/
-│   │   └── ...
+│   │   ├── config/           # Environment and database configuration
+│   │   ├── controllers/      # Request handlers and business workflows
+│   │   ├── middleware/       # Authentication, CSRF and error handling
+│   │   ├── models/           # Mongoose schemas and models
+│   │   ├── routes/           # REST API route definitions
+│   │   ├── types/            # Express type extensions
+│   │   └── utils/            # Validation, JWT, query safety and seeding
 │   └── package.json
 │
 ├── LICENSE
 └── README.md
 ```
 
-*This is a high-level overview. Refer to the repository for the complete source structure.*
+_This is a high-level overview. Refer to the repository for the complete source structure._
 
 ## ⚙️ Business Rules
 
@@ -194,6 +202,7 @@ npm run dev
 Open http://localhost:3000 in your browser.
 
 **Important:**
+
 - Run frontend and backend in separate terminals.
 - Use the actual environment variable names and required values from the current project.
 - Never commit `.env` files or expose credentials.
@@ -213,6 +222,7 @@ npm audit
 ```
 
 **Latest recorded verification results:**
+
 - 16 test files passed.
 - 205 tests passed.
 - TypeScript type-check passed.
@@ -229,6 +239,7 @@ npm audit --omit=dev
 ```
 
 **Latest recorded verification results:**
+
 - ESLint passed.
 - Next.js production build passed.
 - TypeScript validation passed during build.
@@ -257,11 +268,11 @@ Mock-based tests should not be interpreted as proof of full production database 
 
 ## 🚀 Deployment
 
-| Component | Platform |
-|---|---|
-| Frontend | Vercel |
-| Backend | Render |
-| Database | MongoDB Atlas |
+| Component | Platform      |
+| --------- | ------------- |
+| Frontend  | Vercel        |
+| Backend   | Render        |
+| Database  | MongoDB Atlas |
 
 Configure production environment variables in the respective hosting dashboards. Never commit secrets or private environment files.
 
@@ -270,6 +281,7 @@ Configure production environment variables in the respective hosting dashboards.
 **NeoCart Nova V1.1 — Release Verification**
 
 ### Local Verification
+
 - Backend automated tests, type-check, and build passed.
 - Backend dependency audit reported zero vulnerabilities.
 - Frontend lint and production build passed.
@@ -277,7 +289,9 @@ Configure production environment variables in the respective hosting dashboards.
 - Frontend full audit reported 15 moderate development-tooling findings.
 
 ### Live Verification
+
 The following workflows have been confirmed:
+
 - Admin product edit page loads and product updates work.
 - Product details page and product images have been checked.
 

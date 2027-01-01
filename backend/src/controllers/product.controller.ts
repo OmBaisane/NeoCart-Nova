@@ -529,7 +529,7 @@ export const getProductSuggestions = async (
     const suggestions = await Product.find({
       isActive: true,
       category: { $in: activeCategoryIds },
-      $or: [{ name: regex }, { tags: regex }],
+      $or: [{ name: regex }, { description: regex }],
     })
       .select("_id name slug price discountPrice images stock category")
       .populate("category", "name slug")

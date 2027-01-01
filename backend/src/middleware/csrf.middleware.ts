@@ -49,8 +49,9 @@ export const csrfProtection = (
 
   const allowedOrigins = new Set([
     configuredClientOrigin,
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
+    ...(ENV.NODE_ENV === "production"
+      ? []
+      : ["http://localhost:3000", "http://127.0.0.1:3000"]),
   ]);
 
   if (ENV.NODE_ENV === "production") {

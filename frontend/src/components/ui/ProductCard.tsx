@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -60,7 +60,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const currentPrice = hasDiscount ? product.discountPrice! : product.price;
   const isOutOfStock = product.stock <= 0;
 
-  const getCompareProducts = (): string[] => {
+  const getCompareProducts = useCallback((): string[] => {
     try {
       const stored = localStorage.getItem(COMPARE_STORAGE_KEY);
       const parsed: unknown = stored ? JSON.parse(stored) : [];
@@ -78,16 +78,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     } catch {
       return [];
     }
-  };
+  }, []);
 
-  const updateCompareState = () => {
+  const updateCompareState = useCallback(() => {
     const ids = getCompareProducts();
 
     setIsInCompare(ids.includes(product._id));
     setCompareLimitReached(
       !ids.includes(product._id) && ids.length >= MAX_COMPARE_PRODUCTS,
     );
-  };
+  }, [getCompareProducts, product._id]);
 
   useEffect(() => {
     updateCompareState();
@@ -99,7 +99,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       window.removeEventListener("storage", updateCompareState);
       window.removeEventListener(COMPARE_UPDATED_EVENT, updateCompareState);
     };
-  }, [product._id]);
+  }, [updateCompareState]);
 
   const handleCompareClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();

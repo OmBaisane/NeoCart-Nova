@@ -70,25 +70,17 @@ describe("CSRF protection middleware", () => {
     expect(res.status).not.toHaveBeenCalled();
   });
 
-  it("allows localhost development origins in production", () => {
-    const { req, next } = createMocks("POST", {
-      origin: "http://localhost:3000",
-    });
+  it.each(["http://localhost:3000", "http://127.0.0.1:3000"])(
+    "rejects local development origin %s in production",
+    (origin) => {
+      const { req, res, next } = createMocks("POST", { origin });
 
-    csrfProtection(req, {} as Response, next);
+      csrfProtection(req, res, next);
 
-    expect(next).toHaveBeenCalledOnce();
-  });
-
-  it("allows 127.0.0.1 development origin in production", () => {
-    const { req, next } = createMocks("DELETE", {
-      origin: "http://127.0.0.1:3000",
-    });
-
-    csrfProtection(req, {} as Response, next);
-
-    expect(next).toHaveBeenCalledOnce();
-  });
+      expect(res.status).toHaveBeenCalledWith(403);
+      expect(next).not.toHaveBeenCalled();
+    },
+  );
 
   it("rejects requests with an unauthorized origin", () => {
     const { req, res, next } = createMocks("POST", {

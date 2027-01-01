@@ -25,13 +25,13 @@ app.set("trust proxy", 1);
 // Normalize configured frontend URL.
 const configuredClientOrigin = new URL(ENV.CLIENT_URL.trim()).origin;
 
-// Explicitly allowed frontend origins.
-// Local development origins are intentionally allowed even when
-// the backend is deployed in production.
+// Production accepts only the configured deployed frontend origin.
+// Local origins are added exclusively in non-production environments.
 const allowedOrigins = new Set([
   configuredClientOrigin,
-  "http://localhost:3000",
-  "http://127.0.0.1:3000",
+  ...(ENV.NODE_ENV === "production"
+    ? []
+    : ["http://localhost:3000", "http://127.0.0.1:3000"]),
 ]);
 
 // 1. CORS Configuration
