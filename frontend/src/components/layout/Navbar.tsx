@@ -206,11 +206,13 @@ export const Navbar = () => {
   const wishlistItemCount = wishlistData?.count || 0;
 
   // Fetch navigation categories
-  const { data: categories } = useQuery<CategoryItem[]>({
+  const { data: categories = [] } = useQuery<CategoryItem[]>({
     queryKey: ["categories"],
     queryFn: async () => {
       const res = await api.get("/categories");
-      return res.data?.categories || [];
+      const data = res.data?.categories;
+
+      return Array.isArray(data) ? data : [];
     },
   });
 
